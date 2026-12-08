@@ -7,6 +7,8 @@ let js = fs.readFileSync(path.join(root, "assets/revamp.js"), "utf8");
 let html = fs.readFileSync(path.join(root, "revamp.src.html"), "utf8");
 let refineCss = fs.readFileSync(path.join(root, "assets/refine.css"), "utf8");
 let refineJs = fs.readFileSync(path.join(root, "assets/refine.js"), "utf8");
+let proCss = fs.readFileSync(path.join(root, "assets/pro.css"), "utf8");
+let proJs = fs.readFileSync(path.join(root, "assets/pro.js"), "utf8");
 const logoPng = fs.readFileSync(path.join(root, "assets/auxkord-mark.png")).toString("base64");
 
 if (!html.includes("/*__INLINE_CSS__*/") || !html.includes("/*__INLINE_JS__*/")) {
@@ -28,8 +30,8 @@ for (let y = 0; y < 21; y++) {
 }
 html = html.replace("<!--KORD-->", rects.join(""));
 
-css += "\n" + refineCss;
-js = js.replace("/*__REFINE_JS__*/", () => refineJs);
+css += "\n" + refineCss + "\n" + proCss;
+js = js.replace("/*__REFINE_JS__*/", () => refineJs + "\n" + proJs);
 
 if (!html.includes("<!--LOGO-->")) throw new Error("brand marker missing");
 html = html.replace("<!--LOGO-->", () => '<symbol id="i-logo" viewBox="0 0 180 180"><image href="data:image/png;base64,' + logoPng + '" width="180" height="180"/></symbol>');

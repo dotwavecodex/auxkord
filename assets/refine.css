@@ -131,11 +131,11 @@
 .pressing-sleeve span{font-family:var(--mono);font-size:.56rem;color:var(--lime)}
 .pressing:nth-child(2) .pressing-sleeve{background:linear-gradient(150deg,var(--cover-alt-1),var(--cover-alt-2) 75%)}
 .pressing:nth-child(2) .pressing-sleeve span{color:var(--orange)}
-.pressing-disc{position:absolute;left:20%;top:4%;width:86%;aspect-ratio:1;border-radius:50%;z-index:1;background:repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px);box-shadow:0 7px 14px -7px var(--shade-2);translate:24% 0;transition:translate .55s cubic-bezier(.2,.8,.2,1)}
+.pressing-disc{position:absolute;left:20%;top:4%;width:86%;aspect-ratio:1;border-radius:50%;z-index:1;background:repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px);box-shadow:0 7px 14px -7px var(--shade-2);translate:10% 0;transition:translate .55s cubic-bezier(.2,.8,.2,1)}
 .pressing-disc::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px var(--veil-2)}
 .pressing:nth-child(2) .pressing-disc::after{background:var(--orange)}
-.pressing:hover .pressing-disc{translate:68% 0}
-.pressing.is-playing .pressing-disc{translate:68% 0;animation:p26spin var(--spin,1.8s) linear infinite}
+.pressing:hover .pressing-disc{translate:60% 0}
+.pressing.is-playing .pressing-disc{translate:60% 0;animation:p26spin var(--spin,1.8s) linear infinite}
 .pressing-meta{position:relative;z-index:3;min-width:0}
 .pressing-meta>b{display:block;font-size:1rem;letter-spacing:-.01em}
 .pressing-meta>span{display:block;font-size:.76rem;color:var(--mut)}
@@ -159,7 +159,7 @@
 .pressing-disc.p-marble{background-image:conic-gradient(from 25deg at 50% 50%,transparent 0 18deg,var(--lime-glow) 20deg 29deg,transparent 32deg 76deg,var(--dark-veil) 78deg 86deg,transparent 89deg 140deg,var(--lime-glow) 142deg 150deg,transparent 153deg),repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px)}
 .pressing-disc.p-tide{background-image:repeating-conic-gradient(from 0deg,transparent 0 14deg,var(--lime-glow) 15deg 18deg),repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px)}
 @media (max-width:900px){.press-grid{grid-template-columns:1fr}}
-@media (max-width:420px){.pressing{grid-template-columns:88px minmax(0,1fr);gap:.8rem}.pressing-art{width:88px}.pressing-disc{translate:12% 0}.pressing:hover .pressing-disc,.pressing.is-playing .pressing-disc{translate:56% 0}}
+@media (max-width:420px){.pressing{grid-template-columns:88px minmax(0,1fr);gap:.8rem}.pressing-art{width:88px}.pressing-disc{translate:8% 0}.pressing:hover .pressing-disc,.pressing.is-playing .pressing-disc{translate:48% 0}}
 
 /* now playing sizing */
 .sheet--np .sheet-in{padding-bottom:1.6rem}

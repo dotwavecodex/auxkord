@@ -57,6 +57,44 @@
   --r-xl:24px;
   --pill:999px;
   --shadow:0 1px 0 var(--veil),0 18px 40px -28px var(--shade-2);
+
+  --ambient-a:rgba(214,242,58,.20);
+  --ambient-b:rgba(11,29,33,.20);
+  --dock-h:78px;
+  --pro-line:rgba(18,18,16,.10);
+  --pro-glass:rgba(251,248,240,.72);
+  --pro-shadow:0 30px 70px -40px rgba(10,10,8,.55);
+  --pro-backdrop:rgba(6,10,9,.72);
+  --pro-hairline:rgba(255,255,255,.14);
+  --pro-hairline-soft:rgba(255,255,255,.10);
+  --pro-hairline-strong:rgba(255,255,255,.28);
+  --pro-hairline-max:rgba(255,255,255,.38);
+  --pro-fill:rgba(255,255,255,.10);
+  --pro-fill-soft:rgba(255,255,255,.06);
+  --pro-white-55:rgba(255,255,255,.55);
+  --pro-white-70:rgba(255,255,255,.7);
+  --pro-white-16:rgba(255,255,255,.16);
+  --pro-white-50:rgba(255,255,255,.5);
+  --pro-paper-72:rgba(255,253,246,.72);
+  --pro-paper-62:rgba(255,253,246,.62);
+  --pro-lime-26:rgba(214,242,58,.26);
+  --pro-lime-22:rgba(214,242,58,.22);
+  --pro-lime-18:rgba(214,242,58,.18);
+  --pro-ink-04:rgba(18,18,16,.04);
+  --pro-ink-06:rgba(18,18,16,.06);
+  --pro-ink-20:rgba(18,18,16,.2);
+  --pro-shadow-40:rgba(10,10,8,.4);
+  --pro-shadow-50:rgba(10,10,8,.5);
+  --pro-shadow-22:rgba(10,10,8,.22);
+  --pro-shadow-45:rgba(10,10,8,.45);
+  --pro-shadow-65:rgba(10,10,8,.65);
+  --pro-glow-52:rgba(182,240,15,.52);
+  --pro-glow-55:rgba(182,240,15,.55);
+  --pro-teal-mid:#122b2f;
+  --pro-shadow-deep:rgba(0,0,0,.72);
+  --pro-shadow-dock:rgba(0,0,0,.6);
+  --pro-shadow-dock-2:rgba(0,0,0,.65);
+  --pro-shadow-edge:rgba(0,0,0,.2);
 }
 
 *,*::before,*::after{box-sizing:border-box}
