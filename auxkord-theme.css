@@ -917,15 +917,95 @@ html.p26 #player.player .pl-right .iconbtn:hover {
 }
 
 html.p26 #player.player .pl-now .t a {
-  color: #f7f3e8;
+  color: #d8f23a;
 }
 
 html.p26 #player.player .pl-now .a,
 html.p26 #player.player .pl-now .a a {
-  color: #a8b8af;
+  color: #c2cec8;
 }
 
 html.p26 #player.player .pl-now .t a:hover,
 html.p26 #player.player .pl-now .a a:hover {
   color: #d8f23a;
+}
+
+/* ------------------------------------------------------- player craft */
+html.p26 #player.player .pl-now .meta .t {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 260px;
+}
+
+html.p26 #player.player .pl-now .meta .t::before {
+  content: "";
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d8f23a;
+  box-shadow: 0 0 0 3px rgba(216, 242, 58, 0.12), 0 0 10px rgba(216, 242, 58, 0.65);
+}
+
+html.p26 #player.player .pl-now .meta .t,
+html.p26 #player.player .pl-now .meta .t a,
+html.p26 #player.player .pl-now .meta .a,
+html.p26 #player.player .pl-now .meta .a a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.p26 #player.player .pl-now .meta .t a {
+  min-width: 0;
+}
+
+html.p26 #player.player .vp-deck {
+  border-color: rgba(247, 243, 232, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(216, 242, 58, 0.35),
+    0 26px 48px -24px rgba(0, 0, 0, 0.95),
+    0 8px 18px -10px rgba(0, 0, 0, 0.8);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+html.p26 #player.player .vp-deck:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgba(216, 242, 58, 0.55),
+    0 30px 54px -24px rgba(0, 0, 0, 0.98),
+    0 10px 20px -10px rgba(0, 0, 0, 0.85);
+}
+
+html.p26 #player.player .vp-deck:focus-visible,
+html.p26 #player.player .pl-play:focus-visible,
+html.p26 #player.player .iconbtn:focus-visible {
+  outline: 2px solid #d8f23a;
+  outline-offset: 3px;
+}
+
+html.p26 #player.player .pl-bar {
+  cursor: pointer;
+}
+
+html.p26 #player.player .pl-bar:focus-visible {
+  outline: 2px solid #d8f23a;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+html.p26 #player.player .vol {
+  accent-color: #d8f23a;
+}
+
+@media (max-width: 700px) {
+  html.p26 #player.player .pl-now .meta .t {
+    max-width: 156px;
+  }
+
+  html.p26 #player.player .pl-now .meta .a {
+    max-width: 156px;
+  }
 }
