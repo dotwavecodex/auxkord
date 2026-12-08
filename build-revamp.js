@@ -5,6 +5,9 @@ const root = __dirname;
 let css = fs.readFileSync(path.join(root, "assets/revamp.css"), "utf8");
 let js = fs.readFileSync(path.join(root, "assets/revamp.js"), "utf8");
 let html = fs.readFileSync(path.join(root, "revamp.src.html"), "utf8");
+let refineCss = fs.readFileSync(path.join(root, "assets/refine.css"), "utf8");
+let refineJs = fs.readFileSync(path.join(root, "assets/refine.js"), "utf8");
+const logoPng = fs.readFileSync(path.join(root, "assets/auxkord-mark.png")).toString("base64");
 
 if (!html.includes("/*__INLINE_CSS__*/") || !html.includes("/*__INLINE_JS__*/")) {
   throw new Error("revamp.src.html is missing its inline markers");
@@ -23,12 +26,18 @@ for (let y = 0; y < 21; y++) {
     if (on) rects.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="#121210"/>`);
   }
 }
-html = html.replace("<!--DOT-->", rects.join(""));
+html = html.replace("<!--KORD-->", rects.join(""));
 
+css += "\n" + refineCss;
+js = js.replace("/*__REFINE_JS__*/", () => refineJs);
+
+if (!html.includes("<!--LOGO-->")) throw new Error("brand marker missing");
+html = html.replace("<!--LOGO-->", () => '<symbol id="i-logo" viewBox="0 0 180 180"><image href="data:image/png;base64,' + logoPng + '" width="180" height="180"/></symbol>');
 html = html.replace("/*__INLINE_CSS__*/", () => css).replace("/*__INLINE_JS__*/", () => js);
 
 const refs = (html.match(/(src|href)="(?!data:|#)[^"]+"/g) || []).length;
 if (refs) throw new Error("revamp must not reference external files, found " + refs);
+if (html.includes("__REFINE_JS__") || html.includes("<!--LOGO-->")) throw new Error("unresolved build markers");
 
 fs.writeFileSync(path.join(root, "revamp.html"), html);
 console.log("revamp.html", (Buffer.byteLength(html) / 1024).toFixed(1) + " KB", "external refs:", refs);

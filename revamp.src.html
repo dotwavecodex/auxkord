@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AUX KORD, revamp preview</title>
-<meta name="description" content="A ten screen preview of the AUX KORD revamp, keeping the live palette and rebuilding the app shell, the player, the release desk and the label screens.">
+<title>AUX KORD | Independent music from Oregon</title>
+<meta name="description" content="A ten-screen working preview of AUX KORD: the player, Release desk, Tides, Creators, Live, Booth and KORD, built on the live catalogue.">
 <meta name="theme-color" content="#f3f0e7">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d6f23a'/%3E%3Cpath d='M8 19v-3M12 22V10M16 18v-4M20 23V9M24 17v-2' stroke='%23121210' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d6f23a'/%3E%3Cpath d='M8 19v-3M12 22V10M16 18v-4M20 23V9M24 17v-2' stroke='%23121210' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/*__INLINE_CSS__*/</style>
 </head>
 <body class="app">
@@ -15,7 +15,6 @@
 <noscript><p class="nojs">This preview needs JavaScript for the player and the screens. The first screen still reads without it.</p></noscript>
 
 <svg class="sprite sr" aria-hidden="true" focusable="false">
-  <symbol id="i-mark" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" opacity=".08"/><path d="M8 19v-3M12 22V10M16 18v-4M20 23V9M24 17v-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 9-2.2 5.8L7 17l2.2-5.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 14c3-6 6 4 9-1s6 2 9-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -24,6 +23,7 @@
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5.5v13L9 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 5v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.5v13L15 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 5v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -33,12 +33,15 @@
   <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7v10" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
   <symbol id="i-platter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c0-3.6 3.3-6 7.5-6s7.5 2.4 7.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 7a8 8 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m16 9 5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <!--LOGO-->
 </svg>
 
 <aside class="rail" aria-label="Screens">
   <a class="rail-brand" href="#/home" data-nav="home">
-    <svg aria-hidden="true"><use href="#i-mark"/></svg>
-    AUX KORD
+    <svg class="brand-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+    <span class="brand-type"><b>AUX KORD</b><i>Independent music from Oregon</i></span>
   </a>
   <nav class="rail-nav" aria-label="Screens">
     <a href="#/home" data-nav="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
@@ -63,7 +66,7 @@
   <header class="topbar">
     <div class="topbar-in">
       <a class="top-brand" href="#/home" data-nav="home">
-        <svg aria-hidden="true"><use href="#i-mark"/></svg>
+        <svg class="brand-logo" aria-hidden="true"><use href="#i-logo"/></svg>
         <span>AUX KORD</span>
       </a>
       <form class="search" id="appSearchForm" role="search">
@@ -89,12 +92,18 @@
               <button class="btn btn--lime" type="button" data-play="1">Start listening</button>
               <a class="btn btn--ghost" href="#/release" data-nav="release">Release music</a>
             </div>
-            <p class="hero-note"><b>MAD 4</b> by Bla$toff. Demo audio, synthesised in your browser.</p>
+            <p class="hero-note"><b>MAD 4</b> by Bla$toff. Demo audio, synthesized in your browser.</p>
           </div>
           <div class="hero-art">
             <div class="vinyl-wrap">
+              <svg class="tonearm" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ta-base" cx="84" cy="16" r="8.4"/>
+                <path class="ta-tube" d="M84 16 L58 70"/>
+                <rect class="ta-head" x="50.4" y="68" width="15.4" height="7.6" rx="2" transform="rotate(28 58 72)"/>
+                <circle class="ta-pin" cx="84" cy="16" r="2.1"/>
+              </svg>
               <div class="vinyl" aria-hidden="true">
-                <div class="vinyl-label"><b>MAD 4</b><span>Side A, 33⅓ rpm</span></div>
+                <div class="vinyl-label"><b>MAD 4</b><span>Side A, 33⅓ RPM</span></div>
                 <div class="vinyl-hole"></div>
               </div>
             </div>
@@ -114,7 +123,7 @@
               <div class="report-cell"><b>2</b><span>genres</span></div>
               <div class="report-cell"><b>5</b><span>minutes of music</span></div>
             </div>
-            <p class="small">Figures from auxkord.com, 8 December 2026.</p>
+            <p class="small">Figures from auxkord.com, December 8, 2026.</p>
           </div>
         </div>
 
@@ -179,7 +188,7 @@
           </div>
           <aside class="card card--dark">
             <h2>Jump in</h2>
-            <p class="small">One song per screen, no queue to manage. Or skip straight to the release desk.</p>
+            <p class="small">One song per screen, a queue when you want it. Or skip straight to the Release desk.</p>
             <div class="hero-act">
               <a class="btn btn--lime btn--sm" href="#/surfing" data-nav="surfing">Start Surfing</a>
               <a class="btn btn--ghost btn--sm" href="#/release" data-nav="release">Release a track</a>
@@ -296,7 +305,7 @@
           <p class="deck-index" aria-hidden="true">01</p>
           <div class="vinyl-wrap">
             <div class="vinyl" aria-hidden="true">
-              <div class="vinyl-label"><b>MAD 4</b><span>Side A, 33⅓ rpm</span></div>
+              <div class="vinyl-label"><b>MAD 4</b><span>Side A, 33⅓ RPM</span></div>
               <div class="vinyl-hole"></div>
             </div>
           </div>
@@ -320,14 +329,14 @@
         <div class="view-head">
           <div>
             <h1 id="library-h" tabindex="-1">Library</h1>
-            <p>Saved tracks, and the DOT that opens your page.</p>
+            <p>Saved tracks, and the KORD that opens your page.</p>
           </div>
         </div>
 
         <div class="cards2">
           <div class="card">
-            <div class="sect-head"><h2>Saved tracks</h2><span class="num">2</span></div>
-            <div class="rows">
+            <div class="sect-head"><h2>Saved tracks</h2><span class="num" id="savedCount">2</span></div>
+            <div class="rows" id="savedRows">
               <article class="row" data-track="1" data-title="MAD 4" data-artist="Bla$toff">
                 <button class="row-play" type="button" aria-label="Play MAD 4">
                   <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
@@ -355,18 +364,19 @@
                 <button class="row-like" type="button" aria-label="Save DOING ME" aria-pressed="true"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
               </article>
             </div>
+            <p class="empty" id="savedEmpty" hidden>Nothing saved yet. Use the heart on any track.</p>
           </div>
 
           <div class="card">
             <div class="dotcard">
               <div class="dotcode">
-                <svg id="dotSvg" viewBox="0 0 21 21" role="img" aria-label="DOT code for Bla$toff"><!--DOT--></svg>
+                <svg id="kordSvg" viewBox="0 0 21 21" role="img" aria-label="KORD code for Bla$toff"><!--KORD--></svg>
               </div>
               <div>
-                <h2>Your DOT</h2>
-                <p class="small">Every account gets a scannable DOT. Put it on a flyer, a shirt or a stage screen.</p>
+                <h2>Your KORD</h2>
+                <p class="small">Every account gets a scannable KORD. Put it on a flyer, a shirt or a stage screen.</p>
                 <div class="hero-act">
-                  <button class="btn btn--sm" type="button" id="dotCopy">Copy DOT link</button>
+                  <button class="btn btn--sm" type="button" id="kordCopy">Copy KORD link</button>
                 </div>
               </div>
             </div>
@@ -374,7 +384,61 @@
         </div>
 
         <div class="sect">
-          <p class="empty">Tides and your recent history arrive in the next five screens of this preview.</p>
+          <div class="sect-head"><h2>Pressings</h2><span class="small">2 digital vinyls</span></div>
+          <div class="press-grid">
+            <article class="pressing" data-pressing="1">
+              <div class="pressing-art" aria-hidden="true">
+                <div class="pressing-sleeve"><span>WAV-0001</span><b>MAD 4</b></div>
+                <div class="pressing-disc"></div>
+              </div>
+              <div class="pressing-meta">
+                <b>MAD 4</b>
+                <span>Bla$toff, digital single</span>
+                <dl class="press-facts">
+                  <div><dt>Catalogue</dt><dd>WAV-0001</dd></div>
+                  <div><dt>Speed</dt><dd>33⅓</dd></div>
+                  <div><dt>Pressed</dt><dd>Dec 8, 2026</dd></div>
+                </dl>
+                <div class="hero-act">
+                  <button class="btn btn--sm" type="button" data-play="1">Play</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-collect="1" aria-pressed="false">Collect</button>
+                </div>
+              </div>
+            </article>
+            <article class="pressing" data-pressing="2">
+              <div class="pressing-art" aria-hidden="true">
+                <div class="pressing-sleeve"><span>WAV-0004</span><b>DOING ME</b></div>
+                <div class="pressing-disc"></div>
+              </div>
+              <div class="pressing-meta">
+                <b>DOING ME</b>
+                <span>Bla$toff, digital single</span>
+                <dl class="press-facts">
+                  <div><dt>Catalogue</dt><dd>WAV-0004</dd></div>
+                  <div><dt>Speed</dt><dd>33⅓</dd></div>
+                  <div><dt>Pressed</dt><dd>Dec 8, 2026</dd></div>
+                </dl>
+                <div class="hero-act">
+                  <button class="btn btn--sm" type="button" data-play="2">Play</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-collect="2" aria-pressed="false">Collect</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="press-studio">
+            <span class="small">Pressing pattern</span>
+            <div class="swatches" role="group" aria-label="Pressing pattern">
+              <button type="button" class="swatch" data-pattern="classic" aria-pressed="true"><i class="sw sw-classic" aria-hidden="true"></i>Classic</button>
+              <button type="button" class="swatch" data-pattern="splatter" aria-pressed="false"><i class="sw sw-splatter" aria-hidden="true"></i>Splatter</button>
+              <button type="button" class="swatch" data-pattern="marble" aria-pressed="false"><i class="sw sw-marble" aria-hidden="true"></i>Marble</button>
+              <button type="button" class="swatch" data-pattern="tide" aria-pressed="false"><i class="sw sw-tide" aria-hidden="true"></i>Tide</button>
+            </div>
+          </div>
+          <p class="note">Digital vinyls are sample pressings in this preview. Catalogue numbers are real; pressing dates and patterns are sample data.</p>
+        </div>
+
+        <div class="sect">
+          <p class="note">Tides have their own screen. Recent plays show in You.</p>
         </div>
       </div>
     </section>
@@ -408,13 +472,13 @@
         <div class="sect">
           <form class="card" id="releaseForm" novalidate>
             <h2>Start a release</h2>
-            <p class="small">Four fields, then the release desk opens with your details filled in.</p>
+            <p class="small">Four fields, then the Release desk opens with your details filled in.</p>
             <div class="form-grid">
               <div class="field"><label for="relArtist">Artist name</label><input id="relArtist" name="artist" value="Bla$toff" autocomplete="organization"></div>
               <div class="field"><label for="relTrack">Track title</label><input id="relTrack" name="track" placeholder="MAD 4" autocomplete="off"></div>
               <div class="field"><label for="relEmail">Email</label><input id="relEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
               <div class="field"><label for="relDate">Release date</label><input id="relDate" name="date" type="date"></div>
-              <div class="full"><button class="btn btn--lime" type="submit">Open the release desk</button></div>
+              <div class="full"><button class="btn btn--lime" type="submit">Open the Release desk</button></div>
             </div>
             <p class="note" id="releaseStatus" role="status" aria-live="polite">This preview has no server. Pressing the button checks your fields and tells you what the live desk would do. Nothing is sent.</p>
           </form>
@@ -433,7 +497,7 @@
             <button class="btn btn--lime" type="button" id="newTide">New Tide</button>
           </div>
         </div>
-        <div class="tides3">
+        <div class="tides3" id="tideList">
           <article class="tide">
             <div class="tide-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="tide-body">
@@ -499,6 +563,7 @@
             </div>
             <div class="hero-act">
               <button class="btn btn--lime btn--sm" type="button" id="tipBtn">Tip Bla$toff</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-follow="Bla$toff" aria-pressed="false">Follow</button>
               <a class="btn btn--ghost btn--sm" href="#/live" data-nav="live">See shows</a>
             </div>
           </div>
@@ -536,13 +601,13 @@
         <div class="rows" style="border-top:0;gap:.6rem">
           <article class="show">
             <div class="show-date"><b>12</b><span>Dec, Sat</span></div>
-            <div class="show-meta"><b>West Coast Preview, night one</b><span>Portland, Oregon. Doors 7pm. Sample listing.</span></div>
-            <div class="show-act"><button class="btn btn--sm" type="button" data-show="West Coast Preview, night one" data-meta="12 December, Portland. Doors 7pm.">Tickets</button></div>
+            <div class="show-meta"><b>West Coast Preview, night one</b><span>Portland, Oregon. Doors 7 pm. Sample listing.</span></div>
+            <div class="show-act"><button class="btn btn--sm" type="button" data-show="West Coast Preview, night one" data-meta="December 12, Portland. Doors 7 pm.">Tickets</button></div>
           </article>
           <article class="show">
             <div class="show-date"><b>19</b><span>Dec, Sat</span></div>
-            <div class="show-meta"><b>West Coast Preview, night two</b><span>Eugene, Oregon. Doors 8pm. Sample listing.</span></div>
-            <div class="show-act"><button class="btn btn--sm" type="button" data-show="West Coast Preview, night two" data-meta="19 December, Eugene. Doors 8pm.">Tickets</button></div>
+            <div class="show-meta"><b>West Coast Preview, night two</b><span>Eugene, Oregon. Doors 8 pm. Sample listing.</span></div>
+            <div class="show-act"><button class="btn btn--sm" type="button" data-show="West Coast Preview, night two" data-meta="December 19, Eugene. Doors 8 pm.">Tickets</button></div>
           </article>
           <article class="show">
             <div class="show-date"><b>08</b><span>Jan, Fri</span></div>
@@ -565,8 +630,14 @@
         <div class="split">
           <div class="deck">
             <div class="vinyl-wrap">
+              <svg class="tonearm" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ta-base" cx="84" cy="16" r="8.4"/>
+                <path class="ta-tube" d="M84 16 L58 70"/>
+                <rect class="ta-head" x="50.4" y="68" width="15.4" height="7.6" rx="2" transform="rotate(28 58 72)"/>
+                <circle class="ta-pin" cx="84" cy="16" r="2.1"/>
+              </svg>
               <div class="vinyl" aria-hidden="true">
-                <div class="vinyl-label"><b>Booth</b><span>33⅓ rpm</span></div>
+                <div class="vinyl-label"><b>Booth</b><span id="boothRpm">33⅓ RPM</span></div>
                 <div class="vinyl-hole"></div>
               </div>
             </div>
@@ -607,7 +678,7 @@
         <div class="view-head">
           <div>
             <h1 id="you-h" tabindex="-1">You</h1>
-            <p>Your profile, your DOT and the settings that change this preview.</p>
+            <p>Your profile, your KORD and the settings that change this preview.</p>
           </div>
         </div>
         <div class="split">
@@ -625,7 +696,7 @@
               <div><b>2</b><span>followers</span></div>
             </div>
             <div class="hero-act">
-              <button class="btn btn--lime btn--sm" type="button" id="signIn">Sign in</button>
+              <button class="btn btn--lime btn--sm" type="button" id="signIn">Log in</button>
               <a class="btn btn--ghost btn--sm" href="#/library" data-nav="library">Library</a>
             </div>
           </div>
@@ -635,8 +706,15 @@
             <div class="hero-act">
               <button class="btn btn--sm" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button>
             </div>
-            <p class="small">Sign in, followers and tips are not connected in this preview.</p>
+            <p class="small">Log in, followers and tips are not connected in this preview.</p>
           </aside>
+        </div>
+        <div class="sect">
+          <div class="card">
+            <div class="sect-head"><h2>Recent</h2><span class="small">This browser</span></div>
+            <ul class="hist" id="recentList"><li class="small">Nothing played in this browser yet.</li></ul>
+            <p class="small">Space plays and pauses. Left and right seek five seconds. M mutes, N skips, slash focuses search.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -644,31 +722,55 @@
   </main>
   <footer class="foot">
     <div class="wrap foot-in">
-      <span class="foot-brand"><svg aria-hidden="true"><use href="#i-mark"/></svg>AUX KORD</span>
-      <p>Independent music, made in Oregon by DOTWAVE LLC.</p>
-      <p>Preview built from the live catalogue. Demo audio is synthesised in the browser.</p>
+      <div class="foot-lock">
+        <svg class="brand-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+        <div>
+          <span class="foot-word">AUX KORD</span>
+          <p class="foot-tag">Independent music from Oregon, on the record.</p>
+        </div>
+      </div>
+      <div class="foot-notes">
+        <p>Made in Oregon by DOTWAVE LLC.</p>
+        <p>Preview built from the live catalogue, December 8, 2026. Demo audio is synthesized in the browser.</p>
+      </div>
     </div>
   </footer>
 </div>
 
-<div class="pbar" id="pbar">
-  <button class="pb-play" id="pbPlay" type="button" aria-label="Play">
-    <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
-    <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
-  </button>
-  <div class="pb-now">
-    <div class="pb-art" aria-hidden="true"></div>
-    <div class="pb-meta"><b id="pbTitle">MAD 4</b><span id="pbArtist">Bla$toff, demo audio</span></div>
+<div class="pbar" id="pbar" role="region" aria-label="Player">
+  <div class="pb-transport">
+    <button type="button" id="pbPrev" aria-label="Previous track" aria-keyshortcuts="P">
+      <svg aria-hidden="true"><use href="#i-prev"/></svg>
+    </button>
+    <button class="pb-play" id="pbPlay" type="button" aria-label="Play" aria-keyshortcuts="Space">
+      <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
+      <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+    </button>
+    <button type="button" id="pbNext" aria-label="Next track" aria-keyshortcuts="N">
+      <svg aria-hidden="true"><use href="#i-next"/></svg>
+    </button>
   </div>
+  <button class="pb-now" id="pbDeck" type="button" aria-label="Open now playing">
+    <span class="pb-deck" aria-hidden="true">
+      <span class="pb-disc"></span>
+      <span class="pb-jacket"><b>AK</b></span>
+    </span>
+    <span class="pb-meta"><b id="pbTitle">MAD 4</b><span id="pbArtist">Bla$toff, demo audio</span></span>
+  </button>
   <div class="pb-mid">
     <span class="pb-time" id="pbPos">0:00</span>
-    <input class="pb-seek" id="pbSeek" type="range" min="0" max="153" value="0" step="1" aria-label="Seek">
+    <input class="pb-seek" id="pbSeek" type="range" min="0" max="153" value="0" step="1" aria-label="Seek through track" aria-valuetext="0:00 of 2:33" aria-keyshortcuts="ArrowLeft ArrowRight">
     <span class="pb-time" id="pbDur">2:33</span>
   </div>
   <div class="pb-tools">
-    <button type="button" id="pbNext" aria-label="Next track"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button class="pb-mute" type="button" id="pbMute" aria-label="Mute" aria-pressed="false" aria-keyshortcuts="M">
+      <svg class="i-on" aria-hidden="true"><use href="#i-vol"/></svg>
+      <svg class="i-off" aria-hidden="true"><use href="#i-mute"/></svg>
+    </button>
+    <input class="pb-vol" id="pbVol" type="range" min="0" max="1" step="0.01" value="0.4" aria-label="Volume" aria-valuetext="40%" aria-keyshortcuts="ArrowUp ArrowDown">
     <span class="pb-code" id="pbCode">WAV-0001</span>
   </div>
+  <p class="sr-only" id="pbAnnounce" role="status" aria-live="polite"></p>
 </div>
 
 <nav class="tabbar" aria-label="Screens">
@@ -682,7 +784,7 @@
 <dialog class="sheet" id="moreSheet" aria-label="All screens">
   <div class="sheet-in">
     <div class="sheet-head">
-      <div><h2>Screens</h2><p>Five of ten screens in this preview.</p></div>
+      <div class="sheet-brandhead"><svg class="brand-logo" aria-hidden="true"><use href="#i-logo"/></svg><div><h2>Screens</h2><p>Ten screens, all working in this preview.</p></div></div>
       <button class="sheet-x" type="button" data-close aria-label="Close">&#215;</button>
     </div>
     <ul class="morelist">
@@ -691,8 +793,13 @@
       <li><a href="#/surfing" data-nav="surfing"><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg>Surfing</a></li>
       <li><a href="#/library" data-nav="library"><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg>Library</a></li>
       <li><a href="#/release" data-nav="release"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Release</a></li>
+      <li><a href="#/tides" data-nav="tides"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Tides</a></li>
+      <li><a href="#/creators" data-nav="creators"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Creators</a></li>
+      <li><a href="#/live" data-nav="live"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>Live</a></li>
+      <li><a href="#/booth" data-nav="booth"><svg class="ico" aria-hidden="true"><use href="#i-platter"/></svg>Booth</a></li>
+      <li><a href="#/you" data-nav="you"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>You</a></li>
     </ul>
-    <p class="sheet-note">Tides, Creators, Live, Booth and You follow in the next pass.</p>
+    <p class="sheet-note">Saved tracks, follows, volume and the now playing deck work in this preview.</p>
   </div>
 </dialog>
 
@@ -720,6 +827,47 @@
         <div class="field"><label for="tideName">Tide name</label><input id="tideName" placeholder="Late Ferry" autocomplete="off"></div>
         <button class="btn btn--lime btn--block" type="button" id="tideCreate">Create Tide</button>
         <p class="sheet-note" id="tideNote" role="status" aria-live="polite">Tides are not saved in this preview.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet sheet--np" id="npSheet" aria-label="Now playing">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <div><h2 id="npTitle">MAD 4</h2><p id="npArtist">Bla$toff, WAV-0001, demo audio</p></div>
+        <button class="sheet-x" type="button" data-close aria-label="Close">&#215;</button>
+      </div>
+      <div class="np-body">
+        <div class="np-deck">
+          <div class="vinyl-wrap">
+            <svg class="tonearm" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ta-base" cx="84" cy="16" r="8.4"/>
+                <path class="ta-tube" d="M84 16 L58 70"/>
+                <rect class="ta-head" x="50.4" y="68" width="15.4" height="7.6" rx="2" transform="rotate(28 58 72)"/>
+                <circle class="ta-pin" cx="84" cy="16" r="2.1"/>
+              </svg>
+            <div class="vinyl" aria-hidden="true">
+              <div class="vinyl-label">
+
+                <b id="npLabelTitle">MAD 4</b>
+                <span id="npLabelSpeed">Side A, 33⅓ RPM</span>
+              </div>
+              <div class="vinyl-hole"></div>
+            </div>
+          </div>
+        </div>
+        <div class="np-side">
+          <div class="np-actions">
+            <button class="btn btn--sm" type="button" id="npLike" aria-pressed="false">Save</button>
+            <button class="btn btn--sm" type="button" id="npShare">Share</button>
+            <button class="btn btn--sm" type="button" data-close>Close</button>
+          </div>
+          <h3>Queue</h3>
+          <ul class="np-queue" id="npQueue"></ul>
+          <h3>Lyrics</h3>
+          <div class="np-lyrics" id="npLyrics"></div>
+          <p class="np-note" id="npLyricNote"></p>
+        </div>
       </div>
     </div>
   </dialog>

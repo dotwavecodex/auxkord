@@ -18,15 +18,15 @@
   /* ---------------- router ---------------- */
   var titles = {
     home: "AUX KORD",
-    discover: "Discover, AUX KORD",
-    surfing: "Surfing, AUX KORD",
-    library: "Library, AUX KORD",
-    release: "Release, AUX KORD",
-    tides: "Tides, AUX KORD",
-    creators: "Creators, AUX KORD",
-    live: "Live, AUX KORD",
-    booth: "Booth, AUX KORD",
-    you: "You, AUX KORD"
+    discover: "Discover | AUX KORD",
+    surfing: "Surfing | AUX KORD",
+    library: "Library | AUX KORD",
+    release: "Release | AUX KORD",
+    tides: "Tides | AUX KORD",
+    creators: "Creators | AUX KORD",
+    live: "Live | AUX KORD",
+    booth: "Booth | AUX KORD",
+    you: "You | AUX KORD"
   };
   var views = $$("[data-view]");
   var navs = $$("[data-nav]");
@@ -85,7 +85,8 @@
     if (!C) return null;
     ctx = new C();
     master = ctx.createGain();
-    master.gain.value = 0.2;
+    master.gain.value = 0.5 * (state.volume == null ? 0.4 : state.volume);
+    if (state.muted) master.gain.value = 0;
     master.connect(ctx.destination);
     return ctx;
   }
@@ -131,7 +132,8 @@
 
   function schedule() {
     var track = TRACKS[state.id];
-    var eighth = 60 / track.bpm / 2;
+    var rate = ((state.rpm || 33.333) / 33.333) * (1 + (state.pitch || 0) / 100);
+    var eighth = 60 / (track.bpm * rate) / 2;
     while (nextTime < ctx.currentTime + 0.12) {
       var at = nextTime;
       var bar = Math.floor(step / 8) % 4;
@@ -141,11 +143,11 @@
       if (step % 8 === 4) drum("snare", at);
       if (step % 2 === 0) {
         var degree = track.scale[(step / 2 + bar) % track.scale.length];
-        note(track.root * Math.pow(2, degree / 12), at, eighth * 1.6, "triangle", 0.22);
+        note(track.root * Math.pow(2, degree / 12) * rate, at, eighth * 1.6, "triangle", 0.22);
       }
       if (bar === 3 && step % 2 === 1) {
         var lead = track.scale[(step + 2) % track.scale.length];
-        note(track.root * 4 * Math.pow(2, lead / 12), at, eighth * 0.7, "sine", 0.05);
+        note(track.root * 4 * Math.pow(2, lead / 12) * rate, at, eighth * 0.7, "sine", 0.05);
       }
       step++;
       nextTime += eighth;
@@ -164,6 +166,8 @@
     $("#pbCode").textContent = track.code;
     $("#pbDur").textContent = clock(track.duration);
     $("#pbSeek").max = String(track.duration);
+    $("#pbSeek").setAttribute("aria-valuetext", clock(state.elapsed) + " of " + clock(track.duration));
+    syncMedia();
     $$("[data-track]").forEach(function (el) {
       el.classList.toggle("is-current", Number(el.getAttribute("data-track")) === state.id && state.playing);
     });
@@ -175,19 +179,72 @@
     return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   }
 
+  function announce(text) {
+    var el = $("#pbAnnounce");
+    if (el) el.textContent = text;
+  }
+
+  function syncMedia() {
+    if (!("mediaSession" in navigator)) return;
+    var track = TRACKS[state.id];
+    try {
+      if (typeof MediaMetadata !== "undefined") {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist, album: "AUX KORD" });
+      }
+      navigator.mediaSession.playbackState = state.playing ? "playing" : "paused";
+    } catch (e) {}
+  }
+
+  function mediaHandlers() {
+    if (!("mediaSession" in navigator)) return;
+    var ms = navigator.mediaSession;
+    function set(action, fn) { try { ms.setActionHandler(action, fn); } catch (e) {} }
+    set("play", function () { play(); });
+    set("pause", function () { pause(); });
+    set("previoustrack", function () { prev(); });
+    set("nexttrack", function () { next(); });
+    set("seekbackward", function (details) { seekTo(state.elapsed - ((details && details.seekOffset) || 10)); });
+    set("seekforward", function (details) { seekTo(state.elapsed + ((details && details.seekOffset) || 10)); });
+    set("seekto", function (details) { if (details && typeof details.seekTime === "number") seekTo(details.seekTime); });
+  }
+
+  function seekTo(seconds) {
+    var track = TRACKS[state.id];
+    state.elapsed = Math.max(0, Math.min(track.duration, Number(seconds) || 0));
+    state.offset = state.elapsed;
+    state.started = ctx ? ctx.currentTime : 0;
+    $("#pbSeek").value = String(state.elapsed);
+    $("#pbPos").textContent = clock(state.elapsed);
+    $("#pbSeek").setAttribute("aria-valuetext", clock(state.elapsed) + " of " + clock(track.duration));
+  }
+
   function tick() {
     if (!state.playing) return;
     var now = ctx ? ctx.currentTime : 0;
     state.elapsed = Math.min(TRACKS[state.id].duration, now - state.started + state.offset);
     $("#pbPos").textContent = clock(state.elapsed);
-    $("#pbSeek").value = String(state.elapsed);
+    var seek = $("#pbSeek");
+    seek.value = String(state.elapsed);
+    var seekText = clock(state.elapsed) + " of " + clock(TRACKS[state.id].duration);
+    if (seek.getAttribute("aria-valuetext") !== seekText) seek.setAttribute("aria-valuetext", seekText);
     if (state.elapsed >= TRACKS[state.id].duration) next();
     else requestAnimationFrame(tick);
   }
 
   function play(id) {
     if (!audio()) { toast("This browser has no audio support."); return; }
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state === "suspended") {
+      var resumed = ctx.resume();
+      if (resumed && resumed.catch) resumed.catch(function () {});
+      setTimeout(function () {
+        if (state.playing && ctx && ctx.state === "suspended") {
+          state.playing = false;
+          clearTimeout(lookahead);
+          paint();
+          toast("Audio is blocked by the browser. Press Play to start it.");
+        }
+      }, 600);
+    }
     if (id && id !== state.id) {
       state.id = id;
       state.elapsed = 0;
@@ -202,6 +259,7 @@
     schedule();
     paint();
     requestAnimationFrame(tick);
+    announce("Playing " + TRACKS[state.id].title + " by " + TRACKS[state.id].artist + ".");
   }
 
   function pause() {
@@ -210,6 +268,7 @@
     clearTimeout(lookahead);
     state.offset = state.elapsed;
     paint();
+    announce("Paused.");
   }
 
   function next() {
@@ -223,18 +282,30 @@
     $("#pbSeek").value = "0";
     paint();
     if (wasPlaying) play();
+    else announce("Ready: " + TRACKS[state.id].title + " by " + TRACKS[state.id].artist + ".");
+  }
+
+  function prev() {
+    if (state.elapsed > 3) { seekTo(0); return; }
+    var wasPlaying = state.playing;
+    state.playing = false;
+    clearTimeout(lookahead);
+    state.id = state.id === 1 ? 2 : 1;
+    state.elapsed = 0;
+    state.offset = 0;
+    $("#pbPos").textContent = "0:00";
+    $("#pbSeek").value = "0";
+    paint();
+    if (wasPlaying) play();
+    else announce("Ready: " + TRACKS[state.id].title + " by " + TRACKS[state.id].artist + ".");
   }
 
   function toggle() { if (state.playing) pause(); else play(); }
 
   $("#pbPlay").addEventListener("click", toggle);
-  $("#pbNext").addEventListener("click", function () { next(); play(); });
-  $("#pbSeek").addEventListener("input", function () {
-    state.elapsed = Number(this.value);
-    state.offset = state.elapsed;
-    state.started = ctx ? ctx.currentTime : 0;
-    $("#pbPos").textContent = clock(state.elapsed);
-  });
+  $("#pbNext").addEventListener("click", next);
+  $("#pbPrev").addEventListener("click", prev);
+  $("#pbSeek").addEventListener("input", function () { seekTo(Number(this.value)); });
 
   document.addEventListener("click", function (event) {
     if (event.target.closest("a[href]")) return;
@@ -270,6 +341,7 @@
     play();
   });
 
+  mediaHandlers();
   paint();
 
   /* ---------------- discover filters ---------------- */
@@ -323,9 +395,9 @@
     });
   }
 
-  /* ---------------- DOT ---------------- */
-  var dot = $("#dotSvg");
-  if (dot && dot.childElementCount <= 1) {
+  /* ---------------- KORD ---------------- */
+  var kord = $("#kordSvg");
+  if (kord && kord.childElementCount <= 1) {
     var seed = 7;
     for (var y = 0; y < 21; y++) {
       for (var x = 0; x < 21; x++) {
@@ -338,14 +410,19 @@
         r.setAttribute("width", "1");
         r.setAttribute("height", "1");
         r.setAttribute("fill", "#121210");
-        dot.appendChild(r);
+        kord.appendChild(r);
       }
     }
   }
 
-  var copy = $("#dotCopy");
+  var copy = $("#kordCopy");
   if (copy) copy.addEventListener("click", function () {
-    toast("DOT links are not connected in this preview.");
+    if (!navigator.clipboard) { toast("Copy is not available in this browser."); return; }
+    navigator.clipboard.writeText(location.href).then(function () {
+      toast("Preview link copied. The live KORD opens a real profile.");
+    }, function () {
+      toast("Copy is not available in this browser.");
+    });
   });
 
   /* ---------------- release form ---------------- */
@@ -361,7 +438,7 @@
       status.textContent = "Fill in the artist, the track, an email and a date. Nothing is sent either way.";
       return;
     }
-    status.textContent = "Ready for " + artist + " and " + track + " on " + date + ". This preview has no server, so nothing was sent. On the live site this opens the release desk with these details.";
+    status.textContent = "Ready for " + artist + " and " + track + " on " + date + ". This preview has no server, so nothing was sent. On the live site this opens the Release desk with these details.";
   });
 
   /* ---------------- sheets ---------------- */
@@ -438,7 +515,7 @@
   ["#tipBtn", "#signIn"].forEach(function (sel) {
     var btn = $(sel);
     if (btn) btn.addEventListener("click", function () {
-      toast(sel === "#tipBtn" ? "Tips are not connected in this preview." : "Sign in is not connected in this preview.");
+      toast(sel === "#tipBtn" ? "Tips are not connected in this preview." : "Log in is not connected in this preview.");
     });
   });
 
@@ -449,4 +526,5 @@
     document.documentElement.setAttribute("data-motion", on ? "auto" : "reduce");
     motion.textContent = on ? "Reduce motion" : "Use motion";
   });
+  /*__REFINE_JS__*/
 })();

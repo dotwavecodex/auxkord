@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AUX KORD, revamp preview</title>
-<meta name="description" content="A ten screen preview of the AUX KORD revamp, keeping the live palette and rebuilding the app shell, the player, the release desk and the label screens.">
+<title>AUX KORD | Independent music from Oregon</title>
+<meta name="description" content="A ten-screen working preview of AUX KORD: the player, Release desk, Tides, Creators, Live, Booth and KORD, built on the live catalogue.">
 <meta name="theme-color" content="#f3f0e7">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d6f23a'/%3E%3Cpath d='M8 19v-3M12 22V10M16 18v-4M20 23V9M24 17v-2' stroke='%23121210' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d6f23a'/%3E%3Cpath d='M8 19v-3M12 22V10M16 18v-4M20 23V9M24 17v-2' stroke='%23121210' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/* Hallmark · AUX KORD revamp · theme: custom (by request) · shape: app screen · genre: atmospheric · job: listen · hero: headline and vinyl · nav: rail, search, one action · footer: player · posture: committed */
 /* pre-emit critique: P5 H4 E5 S4 R5 V4 · weakest: S, the hero shows a record; the working player carries the idea */
 
@@ -353,6 +353,13 @@ p{color:var(--ink-2)}
 .morelist a:hover,.morelist button:hover{background:var(--paper-2)}
 
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:linear-gradient(180deg,var(--teal-2),var(--teal) 60%);box-shadow:0 -1px 0 var(--dark-veil),0 -18px 40px -30px var(--shade-3);color:var(--on-dark);border-top:1px solid var(--dark-veil);padding:.5rem clamp(.7rem,2vw,1.2rem);padding-bottom:calc(.5rem + env(safe-area-inset-bottom));display:flex;align-items:center;gap:.9rem}
+.pb-transport{display:flex;align-items:center;gap:.1rem;flex:none}
+.pb-transport button{width:40px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:var(--on-dark-2);border-radius:50%;cursor:pointer}
+.pb-transport button:hover{background:var(--dark-veil);color:var(--on-dark)}
+.pb-transport .pb-play{width:46px;height:46px;background:var(--lime);color:var(--ink)}
+.pb-transport .pb-play:hover{background:var(--lime-2)}
+.pb-transport svg{width:18px;height:18px}
+.pb-transport button:focus-visible,.pb-tools button:focus-visible,.pb-seek:focus-visible,.pb-vol:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .pb-play{width:46px;height:46px;flex:none;border-radius:50%;border:0;cursor:pointer;background:var(--lime);color:var(--ink);display:grid;place-items:center}
 .pb-play:hover{background:var(--lime-2)}
 .pb-play svg{width:18px;height:18px}
@@ -379,6 +386,9 @@ p{color:var(--ink-2)}
   .pb-mid{order:3;flex-basis:100%}
   .pb-code{display:none}
 }
+@media (pointer:coarse){
+  .pb-transport button{width:44px;height:44px}
+}
 
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border:0;background:transparent;color:var(--mut);font-size:.68rem;font-weight:600;text-decoration:none;cursor:pointer}
@@ -394,6 +404,7 @@ p{color:var(--ink-2)}
 .foot p{font-size:.78rem;color:var(--mut)}
 .empty{border:1px dashed var(--line-2);border-radius:14px;padding:1.3rem;text-align:center;font-size:.88rem;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:calc(var(--bar) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:var(--pill);padding:.6rem 1rem;font-size:.82rem;font-weight:600;z-index:300;box-shadow:var(--shadow);max-width:92%}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .nojs{background:var(--lime);color:var(--ink);padding:.7rem 1rem;font-size:.85rem;text-align:center}
 
 @media (min-width:1080px){
@@ -445,6 +456,175 @@ p{color:var(--ink-2)}
 }
 
 html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition:none!important}
+
+/* Press 26 refinement. Brand lockups, the live record motion and the player deck. */
+
+/* ---------------- brand ---------------- */
+.brand-logo{width:34px;height:34px;flex:none;display:block;mix-blend-mode:multiply;border-radius:6px}
+.rail-brand .brand-logo{width:44px;height:44px}
+.top-brand .brand-logo{width:36px;height:36px}
+.rail-brand{min-height:58px;gap:.6rem;padding:.1rem .45rem;align-items:center}
+.brand-type{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand-type b{font-size:.96rem;font-weight:900;letter-spacing:-.02em}
+.brand-type i{font-style:normal;font-size:.58rem;color:var(--mut);margin-top:.28rem;white-space:nowrap}
+.top-brand .brand-logo{width:36px;height:36px}
+.foot-lock{display:flex;align-items:center;gap:.9rem;min-width:0}
+.foot-lock .brand-logo{width:64px;height:64px}
+.foot-word{display:block;font-weight:900;font-size:1.02rem;letter-spacing:-.02em}
+.foot-tag{font-size:.8rem;color:var(--mut);margin-top:.12rem;max-width:34ch}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem 2rem;align-items:center;padding-block:clamp(1.2rem,2.4vw,1.8rem)}
+.foot-notes{display:flex;flex-direction:column;gap:.15rem;justify-self:end;text-align:right}
+.foot-notes p{font-size:.74rem;color:var(--mut)}
+@media (max-width:760px){
+  .foot-in{grid-template-columns:1fr}
+  .foot-notes{justify-self:start;text-align:left}
+  .foot-lock .brand-logo{width:46px;height:46px}
+}
+@media (min-width:600px) and (max-width:1079px){
+  .top-brand span{display:inline;font-weight:900;font-size:.95rem;letter-spacing:-.02em}
+}
+
+/* ---------------- turntable ---------------- */
+.tonearm{position:absolute;top:1%;right:1%;width:36%;height:auto;z-index:4;pointer-events:none;transform-origin:84% 16%;transform:rotate(-28deg);transition:transform .85s cubic-bezier(.2,.85,.25,1.05);filter:drop-shadow(0 3px 4px var(--shade))}
+.ta-base{fill:var(--ink);stroke:var(--mut);stroke-width:1.2}
+.ta-pin{fill:var(--lime)}
+.ta-tube{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+.ta-head{fill:var(--ink);stroke:var(--mut);stroke-width:1}
+.is-playing .tonearm{transform:rotate(0deg)}
+.deck .tonearm{top:-4%;right:-1%}
+.deck .ta-tube{stroke:var(--on-dark-2)}
+.deck .ta-base,.deck .ta-head{fill:var(--teal-2);stroke:var(--on-dark-3)}
+.deck .ta-pin{fill:var(--lime)}
+
+/* ---------------- rows: record peeks, spins only while playing ---------------- */
+.row-cover{overflow:visible;z-index:1}
+.row-meta{position:relative;z-index:2}
+.row-cover::before{content:"";position:absolute;z-index:3;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--lime) 0 14%,transparent 15%),repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.4px,var(--disc-2) 1.4px 2.8px);box-shadow:0 2px 7px -1px var(--shade-2);translate:8% 0;transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.row:hover .row-cover::before{translate:54% 0}
+.row.is-current .row-cover::before{translate:54% 0;animation:p26spin var(--spin,1.8s) linear infinite}
+.row-cover.alt::before{background:radial-gradient(circle at 50% 50%,var(--orange) 0 14%,transparent 15%),repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.4px,var(--disc-2) 1.4px 2.8px)}
+.row-cover::after{z-index:4}
+@keyframes p26spin{to{rotate:360deg}}
+
+/* ---------------- player deck ---------------- */
+.pb-now{white-space:nowrap;display:flex;align-items:center;gap:.7rem;min-width:0;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;border-radius:10px}
+.pb-now:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.pb-deck{position:relative;width:64px;height:46px;flex:none}
+.pb-jacket{position:absolute;left:0;top:1px;width:44px;height:44px;border-radius:4px;z-index:2;background:linear-gradient(150deg,var(--cover-1),var(--cover-2) 72%);box-shadow:0 0 0 1px var(--dark-veil-2),0 5px 9px -5px var(--shade-3);display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pb-jacket b{font-family:var(--mono);font-size:.52rem;color:var(--on-dark-2)}
+.pb-now:hover .pb-jacket{transform:translateY(-1px)}
+.pb-disc{position:absolute;left:14px;top:2px;width:42px;height:42px;border-radius:50%;z-index:1;background:repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.6px,var(--disc-2) 1.6px 3.2px);box-shadow:0 3px 7px -3px var(--shade-3);translate:6% 0;transition:translate .55s cubic-bezier(.2,.8,.2,1)}
+.pb-disc::after{content:"";position:absolute;inset:39%;border-radius:50%;background:var(--lime)}
+.pb-now:hover .pb-disc{translate:62% 0}
+.pbar.is-playing .pb-disc{translate:62% 0;animation:p26spin var(--spin,1.8s) linear infinite}
+.pb-mute svg,.pb-vol{color:var(--on-dark-2)}
+.pb-vol{width:66px;height:20px;accent-color:var(--lime);cursor:pointer}
+.pb-mute .i-off{display:none}
+.pb-mute[aria-pressed="true"] .i-off{display:block}
+.pb-mute[aria-pressed="true"] .i-on{display:none}
+@media (max-width:980px){
+  .pb-vol{display:none}
+  .pb-deck{width:54px}
+}
+@media (max-width:860px){
+  .pb-now{gap:.5rem}
+}
+
+/* ---------------- now playing ---------------- */
+.sheet--np{max-width:780px}
+.sheet--np .sheet-in{padding:1.15rem}
+.np-body{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:1.4rem;align-items:start}
+.np-deck .vinyl-wrap{width:100%}
+.np-deck .vinyl-label{font-size:.58rem}
+.np-deck .vinyl-label b{font-size:.92rem}
+.np-side{min-width:0}
+.np-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.np-actions .btn[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.np-side h3{font-size:.74rem;font-weight:650;color:var(--mut);margin:1rem 0 .3rem}
+.np-queue{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.np-queue button{width:100%;display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:.5rem;min-height:44px;padding:.3rem .45rem;border:0;background:transparent;border-radius:8px;text-align:left;cursor:pointer}
+.np-queue button:hover{background:var(--paper-2)}
+.np-queue b{display:block;font-size:.84rem}
+.np-queue span{display:block;font-size:.7rem;color:var(--mut)}
+.np-queue .n{font-family:var(--mono);font-size:.68rem;color:var(--faint)}
+.np-queue .now{box-shadow:inset 3px 0 0 var(--lime-2)}
+.np-lyrics{font-size:.88rem;line-height:1.65;color:var(--ink-2)}
+.np-lyrics p{margin:0}
+.np-note{font-size:.72rem;color:var(--mut);margin-top:.35rem}
+@media (max-width:680px){
+  .np-body{grid-template-columns:1fr}
+  .np-deck{width:min(100%,220px);margin-inline:auto}
+}
+
+/* ---------------- saved, follows and history ---------------- */
+.row-like[aria-pressed="true"] svg{fill:currentColor}
+.hist{list-style:none;padding:0;display:flex;flex-direction:column;gap:2px}
+.hist button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem;width:100%;min-height:44px;padding:.35rem .45rem;border:0;background:transparent;border-radius:8px;text-align:left;cursor:pointer}
+.hist button:hover{background:var(--paper-2)}
+.hist b{font-size:.84rem;display:block}
+.hist span{font-size:.7rem;color:var(--mut)}
+.hist .n{font-family:var(--mono);font-size:.68rem;color:var(--faint)}
+
+.sheet-brandhead{display:flex;align-items:center;gap:.8rem}
+.sheet-brandhead .brand-logo{width:40px;height:40px}
+@media (prefers-reduced-motion:reduce){.tonearm,.pb-disc,.row-cover::before{transition:none!important;animation:none!important}}
+
+.is-playing .vinyl{animation-duration:var(--spin,1.8s)}
+.is-playing .np-deck .vinyl{animation-duration:var(--spin,1.8s)}
+
+.card .row{grid-template-columns:44px 20px 44px minmax(0,1fr) auto 40px;gap:.55rem}
+.card .row-genre,.card .row-plays{display:none}
+@media (max-width:620px){.card .row{grid-template-columns:40px 40px minmax(0,1fr) auto 40px}
+  .row-play,.row-cover{width:40px;height:40px}
+  .row-cover::before,.row:hover .row-cover::before,.row.is-current .row-cover::before{translate:0}}
+@media (max-width:520px){.card .row{grid-template-columns:38px 38px minmax(0,1fr) auto 38px;gap:.45rem}
+  .row-play,.row-cover{width:38px;height:38px}
+  .row-like{width:38px}}
+
+/* ---------------- digital vinyls and pressing patterns ---------------- */
+.press-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.pressing{display:grid;grid-template-columns:118px minmax(0,1fr);gap:1rem;align-items:start;background:var(--chip);border:1px solid var(--line);border-radius:var(--r-lg);padding:1rem}
+.pressing-art{position:relative;width:118px;aspect-ratio:1}
+.pressing-sleeve{position:absolute;inset:0;border-radius:3px;background:linear-gradient(150deg,var(--cover-1),var(--cover-2) 75%);box-shadow:0 0 0 1px var(--veil-2),0 10px 18px -12px var(--shade-2);display:flex;flex-direction:column;justify-content:space-between;padding:.55rem;color:var(--on-dark);z-index:2}
+.pressing-sleeve b{font-size:.9rem;font-weight:800;letter-spacing:-.01em}
+.pressing-sleeve span{font-family:var(--mono);font-size:.56rem;color:var(--lime)}
+.pressing:nth-child(2) .pressing-sleeve{background:linear-gradient(150deg,var(--cover-alt-1),var(--cover-alt-2) 75%)}
+.pressing:nth-child(2) .pressing-sleeve span{color:var(--orange)}
+.pressing-disc{position:absolute;left:20%;top:4%;width:86%;aspect-ratio:1;border-radius:50%;z-index:1;background:repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px);box-shadow:0 7px 14px -7px var(--shade-2);translate:24% 0;transition:translate .55s cubic-bezier(.2,.8,.2,1)}
+.pressing-disc::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px var(--veil-2)}
+.pressing:nth-child(2) .pressing-disc::after{background:var(--orange)}
+.pressing:hover .pressing-disc{translate:68% 0}
+.pressing.is-playing .pressing-disc{translate:68% 0;animation:p26spin var(--spin,1.8s) linear infinite}
+.pressing-meta{position:relative;z-index:3;min-width:0}
+.pressing-meta>b{display:block;font-size:1rem;letter-spacing:-.01em}
+.pressing-meta>span{display:block;font-size:.76rem;color:var(--mut)}
+.press-facts{display:grid;gap:.12rem;margin:.55rem 0}
+.press-facts div{display:flex;justify-content:space-between;gap:.6rem;font-size:.72rem}
+.press-facts dt{color:var(--mut)}
+.press-facts dd{font-family:var(--mono);color:var(--ink)}
+.pressing .hero-act{margin-top:.35rem}
+.pressing .btn--sm{min-height:38px;padding:.35rem .7rem;font-size:.8rem}
+[data-collect][aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.press-studio{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.9rem}
+.swatches{display:flex;gap:.4rem;flex-wrap:wrap}
+.swatch{display:inline-flex;align-items:center;gap:.4rem;min-height:38px;padding:.2rem .65rem .2rem .3rem;border:1px solid var(--line-2);background:var(--chip);border-radius:var(--pill);font-size:.74rem;cursor:pointer}
+.swatch[aria-pressed="true"]{border-color:var(--ink);background:var(--lime)}
+.sw{position:relative;width:24px;height:24px;border-radius:50%;display:block;background:var(--disc-1)}
+.sw::after{content:"";position:absolute;inset:39%;border-radius:50%;background:var(--lime)}
+.sw-splatter{background:radial-gradient(circle at 32% 32%,var(--lime) 0 22%,transparent 23%),radial-gradient(circle at 68% 68%,var(--orange) 0 16%,transparent 17%),repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px)}
+.sw-marble{background:conic-gradient(from 20deg,var(--disc-1),var(--teal-2),var(--disc-2),var(--disc-1))}
+.sw-tide{background:repeating-conic-gradient(from 0deg,var(--disc-1) 0 14deg,var(--teal-2) 15deg 18deg)}
+.pressing-disc.p-splatter{background-image:radial-gradient(circle at 30% 34%,var(--lime) 0 6%,transparent 6.6%),radial-gradient(circle at 68% 24%,var(--orange) 0 4%,transparent 4.6%),radial-gradient(circle at 63% 74%,var(--lime-2) 0 5%,transparent 5.6%),repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px)}
+.pressing-disc.p-marble{background-image:conic-gradient(from 25deg at 50% 50%,transparent 0 18deg,var(--lime-glow) 20deg 29deg,transparent 32deg 76deg,var(--dark-veil) 78deg 86deg,transparent 89deg 140deg,var(--lime-glow) 142deg 150deg,transparent 153deg),repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px)}
+.pressing-disc.p-tide{background-image:repeating-conic-gradient(from 0deg,transparent 0 14deg,var(--lime-glow) 15deg 18deg),repeating-radial-gradient(circle at 50% 50%,var(--disc-1) 0 1.5px,var(--disc-2) 1.5px 3px)}
+@media (max-width:900px){.press-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.pressing{grid-template-columns:88px minmax(0,1fr);gap:.8rem}.pressing-art{width:88px}.pressing-disc{translate:12% 0}.pressing:hover .pressing-disc,.pressing.is-playing .pressing-disc{translate:56% 0}}
+
+/* now playing sizing */
+.sheet--np .sheet-in{padding-bottom:1.6rem}
+.np-deck .vinyl-wrap{width:min(100%,250px);margin-inline:auto}
+
+@media (max-width:620px){.pressing-disc,.pressing:hover .pressing-disc,.pressing.is-playing .pressing-disc{translate:0}}
 </style>
 </head>
 <body class="app">
@@ -453,7 +633,6 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 <noscript><p class="nojs">This preview needs JavaScript for the player and the screens. The first screen still reads without it.</p></noscript>
 
 <svg class="sprite sr" aria-hidden="true" focusable="false">
-  <symbol id="i-mark" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" opacity=".08"/><path d="M8 19v-3M12 22V10M16 18v-4M20 23V9M24 17v-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 9-2.2 5.8L7 17l2.2-5.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 14c3-6 6 4 9-1s6 2 9-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -462,6 +641,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5.5v13L9 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 5v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.5v13L15 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 5v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -471,12 +651,15 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
   <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7v10" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
   <symbol id="i-platter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c0-3.6 3.3-6 7.5-6s7.5 2.4 7.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 7a8 8 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m16 9 5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 180 180"><image href="data:image/png;base64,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" width="180" height="180"/></symbol>
 </svg>
 
 <aside class="rail" aria-label="Screens">
   <a class="rail-brand" href="#/home" data-nav="home">
-    <svg aria-hidden="true"><use href="#i-mark"/></svg>
-    AUX KORD
+    <svg class="brand-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+    <span class="brand-type"><b>AUX KORD</b><i>Independent music from Oregon</i></span>
   </a>
   <nav class="rail-nav" aria-label="Screens">
     <a href="#/home" data-nav="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
@@ -501,7 +684,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
   <header class="topbar">
     <div class="topbar-in">
       <a class="top-brand" href="#/home" data-nav="home">
-        <svg aria-hidden="true"><use href="#i-mark"/></svg>
+        <svg class="brand-logo" aria-hidden="true"><use href="#i-logo"/></svg>
         <span>AUX KORD</span>
       </a>
       <form class="search" id="appSearchForm" role="search">
@@ -527,12 +710,18 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
               <button class="btn btn--lime" type="button" data-play="1">Start listening</button>
               <a class="btn btn--ghost" href="#/release" data-nav="release">Release music</a>
             </div>
-            <p class="hero-note"><b>MAD 4</b> by Bla$toff. Demo audio, synthesised in your browser.</p>
+            <p class="hero-note"><b>MAD 4</b> by Bla$toff. Demo audio, synthesized in your browser.</p>
           </div>
           <div class="hero-art">
             <div class="vinyl-wrap">
+              <svg class="tonearm" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ta-base" cx="84" cy="16" r="8.4"/>
+                <path class="ta-tube" d="M84 16 L58 70"/>
+                <rect class="ta-head" x="50.4" y="68" width="15.4" height="7.6" rx="2" transform="rotate(28 58 72)"/>
+                <circle class="ta-pin" cx="84" cy="16" r="2.1"/>
+              </svg>
               <div class="vinyl" aria-hidden="true">
-                <div class="vinyl-label"><b>MAD 4</b><span>Side A, 33⅓ rpm</span></div>
+                <div class="vinyl-label"><b>MAD 4</b><span>Side A, 33⅓ RPM</span></div>
                 <div class="vinyl-hole"></div>
               </div>
             </div>
@@ -552,7 +741,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
               <div class="report-cell"><b>2</b><span>genres</span></div>
               <div class="report-cell"><b>5</b><span>minutes of music</span></div>
             </div>
-            <p class="small">Figures from auxkord.com, 8 December 2026.</p>
+            <p class="small">Figures from auxkord.com, December 8, 2026.</p>
           </div>
         </div>
 
@@ -617,7 +806,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
           </div>
           <aside class="card card--dark">
             <h2>Jump in</h2>
-            <p class="small">One song per screen, no queue to manage. Or skip straight to the release desk.</p>
+            <p class="small">One song per screen, a queue when you want it. Or skip straight to the Release desk.</p>
             <div class="hero-act">
               <a class="btn btn--lime btn--sm" href="#/surfing" data-nav="surfing">Start Surfing</a>
               <a class="btn btn--ghost btn--sm" href="#/release" data-nav="release">Release a track</a>
@@ -734,7 +923,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
           <p class="deck-index" aria-hidden="true">01</p>
           <div class="vinyl-wrap">
             <div class="vinyl" aria-hidden="true">
-              <div class="vinyl-label"><b>MAD 4</b><span>Side A, 33⅓ rpm</span></div>
+              <div class="vinyl-label"><b>MAD 4</b><span>Side A, 33⅓ RPM</span></div>
               <div class="vinyl-hole"></div>
             </div>
           </div>
@@ -758,14 +947,14 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
         <div class="view-head">
           <div>
             <h1 id="library-h" tabindex="-1">Library</h1>
-            <p>Saved tracks, and the DOT that opens your page.</p>
+            <p>Saved tracks, and the KORD that opens your page.</p>
           </div>
         </div>
 
         <div class="cards2">
           <div class="card">
-            <div class="sect-head"><h2>Saved tracks</h2><span class="num">2</span></div>
-            <div class="rows">
+            <div class="sect-head"><h2>Saved tracks</h2><span class="num" id="savedCount">2</span></div>
+            <div class="rows" id="savedRows">
               <article class="row" data-track="1" data-title="MAD 4" data-artist="Bla$toff">
                 <button class="row-play" type="button" aria-label="Play MAD 4">
                   <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
@@ -793,18 +982,19 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
                 <button class="row-like" type="button" aria-label="Save DOING ME" aria-pressed="true"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
               </article>
             </div>
+            <p class="empty" id="savedEmpty" hidden>Nothing saved yet. Use the heart on any track.</p>
           </div>
 
           <div class="card">
             <div class="dotcard">
               <div class="dotcode">
-                <svg id="dotSvg" viewBox="0 0 21 21" role="img" aria-label="DOT code for Bla$toff"><rect x="2" y="0" width="1" height="1" fill="#121210"/><rect x="3" y="0" width="1" height="1" fill="#121210"/><rect x="7" y="0" width="1" height="1" fill="#121210"/><rect x="8" y="0" width="1" height="1" fill="#121210"/><rect x="9" y="0" width="1" height="1" fill="#121210"/><rect x="10" y="0" width="1" height="1" fill="#121210"/><rect x="11" y="0" width="1" height="1" fill="#121210"/><rect x="14" y="0" width="1" height="1" fill="#121210"/><rect x="15" y="0" width="1" height="1" fill="#121210"/><rect x="16" y="0" width="1" height="1" fill="#121210"/><rect x="17" y="0" width="1" height="1" fill="#121210"/><rect x="18" y="0" width="1" height="1" fill="#121210"/><rect x="19" y="0" width="1" height="1" fill="#121210"/><rect x="20" y="0" width="1" height="1" fill="#121210"/><rect x="0" y="1" width="1" height="1" fill="#121210"/><rect x="2" y="1" width="1" height="1" fill="#121210"/><rect x="3" y="1" width="1" height="1" fill="#121210"/><rect x="4" y="1" width="1" height="1" fill="#121210"/><rect x="6" y="1" width="1" height="1" fill="#121210"/><rect x="7" y="1" width="1" height="1" fill="#121210"/><rect x="8" y="1" width="1" height="1" fill="#121210"/><rect x="9" y="1" width="1" height="1" fill="#121210"/><rect x="11" y="1" width="1" height="1" fill="#121210"/><rect x="12" y="1" width="1" height="1" fill="#121210"/><rect x="13" y="1" width="1" height="1" fill="#121210"/><rect x="14" y="1" width="1" height="1" fill="#121210"/><rect x="15" y="1" width="1" height="1" fill="#121210"/><rect x="16" y="1" width="1" height="1" fill="#121210"/><rect x="17" y="1" width="1" height="1" fill="#121210"/><rect x="18" y="1" width="1" height="1" fill="#121210"/><rect x="19" y="1" width="1" height="1" fill="#121210"/><rect x="20" y="1" width="1" height="1" fill="#121210"/><rect x="2" y="2" width="1" height="1" fill="#121210"/><rect x="3" y="2" width="1" height="1" fill="#121210"/><rect x="5" y="2" width="1" height="1" fill="#121210"/><rect x="8" y="2" width="1" height="1" fill="#121210"/><rect x="9" y="2" width="1" height="1" fill="#121210"/><rect x="11" y="2" width="1" height="1" fill="#121210"/><rect x="12" y="2" width="1" height="1" fill="#121210"/><rect x="14" y="2" width="1" height="1" fill="#121210"/><rect x="15" y="2" width="1" height="1" fill="#121210"/><rect x="16" y="2" width="1" height="1" fill="#121210"/><rect x="17" y="2" width="1" height="1" fill="#121210"/><rect x="18" y="2" width="1" height="1" fill="#121210"/><rect x="19" y="2" width="1" height="1" fill="#121210"/><rect x="20" y="2" width="1" height="1" fill="#121210"/><rect x="2" y="3" width="1" height="1" fill="#121210"/><rect x="5" y="3" width="1" height="1" fill="#121210"/><rect x="7" y="3" width="1" height="1" fill="#121210"/><rect x="10" y="3" width="1" height="1" fill="#121210"/><rect x="13" y="3" width="1" height="1" fill="#121210"/><rect x="14" y="3" width="1" height="1" fill="#121210"/><rect x="15" y="3" width="1" height="1" fill="#121210"/><rect x="16" y="3" width="1" height="1" fill="#121210"/><rect x="17" y="3" width="1" height="1" fill="#121210"/><rect x="18" y="3" width="1" height="1" fill="#121210"/><rect x="19" y="3" width="1" height="1" fill="#121210"/><rect x="20" y="3" width="1" height="1" fill="#121210"/><rect x="0" y="4" width="1" height="1" fill="#121210"/><rect x="2" y="4" width="1" height="1" fill="#121210"/><rect x="6" y="4" width="1" height="1" fill="#121210"/><rect x="8" y="4" width="1" height="1" fill="#121210"/><rect x="10" y="4" width="1" height="1" fill="#121210"/><rect x="11" y="4" width="1" height="1" fill="#121210"/><rect x="13" y="4" width="1" height="1" fill="#121210"/><rect x="14" y="4" width="1" height="1" fill="#121210"/><rect x="15" y="4" width="1" height="1" fill="#121210"/><rect x="16" y="4" width="1" height="1" fill="#121210"/><rect x="17" y="4" width="1" height="1" fill="#121210"/><rect x="18" y="4" width="1" height="1" fill="#121210"/><rect x="19" y="4" width="1" height="1" fill="#121210"/><rect x="20" y="4" width="1" height="1" fill="#121210"/><rect x="0" y="5" width="1" height="1" fill="#121210"/><rect x="2" y="5" width="1" height="1" fill="#121210"/><rect x="4" y="5" width="1" height="1" fill="#121210"/><rect x="6" y="5" width="1" height="1" fill="#121210"/><rect x="14" y="5" width="1" height="1" fill="#121210"/><rect x="15" y="5" width="1" height="1" fill="#121210"/><rect x="16" y="5" width="1" height="1" fill="#121210"/><rect x="17" y="5" width="1" height="1" fill="#121210"/><rect x="18" y="5" width="1" height="1" fill="#121210"/><rect x="19" y="5" width="1" height="1" fill="#121210"/><rect x="20" y="5" width="1" height="1" fill="#121210"/><rect x="0" y="6" width="1" height="1" fill="#121210"/><rect x="4" y="6" width="1" height="1" fill="#121210"/><rect x="5" y="6" width="1" height="1" fill="#121210"/><rect x="8" y="6" width="1" height="1" fill="#121210"/><rect x="13" y="6" width="1" height="1" fill="#121210"/><rect x="14" y="6" width="1" height="1" fill="#121210"/><rect x="15" y="6" width="1" height="1" fill="#121210"/><rect x="16" y="6" width="1" height="1" fill="#121210"/><rect x="17" y="6" width="1" height="1" fill="#121210"/><rect x="18" y="6" width="1" height="1" fill="#121210"/><rect x="19" y="6" width="1" height="1" fill="#121210"/><rect x="20" y="6" width="1" height="1" fill="#121210"/><rect x="1" y="7" width="1" height="1" fill="#121210"/><rect x="2" y="7" width="1" height="1" fill="#121210"/><rect x="3" y="7" width="1" height="1" fill="#121210"/><rect x="4" y="7" width="1" height="1" fill="#121210"/><rect x="7" y="7" width="1" height="1" fill="#121210"/><rect x="8" y="7" width="1" height="1" fill="#121210"/><rect x="10" y="7" width="1" height="1" fill="#121210"/><rect x="11" y="7" width="1" height="1" fill="#121210"/><rect x="13" y="7" width="1" height="1" fill="#121210"/><rect x="15" y="7" width="1" height="1" fill="#121210"/><rect x="16" y="7" width="1" height="1" fill="#121210"/><rect x="17" y="7" width="1" height="1" fill="#121210"/><rect x="19" y="7" width="1" height="1" fill="#121210"/><rect x="1" y="8" width="1" height="1" fill="#121210"/><rect x="2" y="8" width="1" height="1" fill="#121210"/><rect x="6" y="8" width="1" height="1" fill="#121210"/><rect x="10" y="8" width="1" height="1" fill="#121210"/><rect x="14" y="8" width="1" height="1" fill="#121210"/><rect x="15" y="8" width="1" height="1" fill="#121210"/><rect x="18" y="8" width="1" height="1" fill="#121210"/><rect x="20" y="8" width="1" height="1" fill="#121210"/><rect x="2" y="9" width="1" height="1" fill="#121210"/><rect x="3" y="9" width="1" height="1" fill="#121210"/><rect x="6" y="9" width="1" height="1" fill="#121210"/><rect x="8" y="9" width="1" height="1" fill="#121210"/><rect x="9" y="9" width="1" height="1" fill="#121210"/><rect x="12" y="9" width="1" height="1" fill="#121210"/><rect x="13" y="9" width="1" height="1" fill="#121210"/><rect x="15" y="9" width="1" height="1" fill="#121210"/><rect x="16" y="9" width="1" height="1" fill="#121210"/><rect x="17" y="9" width="1" height="1" fill="#121210"/><rect x="18" y="9" width="1" height="1" fill="#121210"/><rect x="19" y="9" width="1" height="1" fill="#121210"/><rect x="0" y="10" width="1" height="1" fill="#121210"/><rect x="1" y="10" width="1" height="1" fill="#121210"/><rect x="2" y="10" width="1" height="1" fill="#121210"/><rect x="3" y="10" width="1" height="1" fill="#121210"/><rect x="4" y="10" width="1" height="1" fill="#121210"/><rect x="5" y="10" width="1" height="1" fill="#121210"/><rect x="6" y="10" width="1" height="1" fill="#121210"/><rect x="7" y="10" width="1" height="1" fill="#121210"/><rect x="9" y="10" width="1" height="1" fill="#121210"/><rect x="11" y="10" width="1" height="1" fill="#121210"/><rect x="16" y="10" width="1" height="1" fill="#121210"/><rect x="18" y="10" width="1" height="1" fill="#121210"/><rect x="20" y="10" width="1" height="1" fill="#121210"/><rect x="3" y="11" width="1" height="1" fill="#121210"/><rect x="8" y="11" width="1" height="1" fill="#121210"/><rect x="9" y="11" width="1" height="1" fill="#121210"/><rect x="10" y="11" width="1" height="1" fill="#121210"/><rect x="11" y="11" width="1" height="1" fill="#121210"/><rect x="12" y="11" width="1" height="1" fill="#121210"/><rect x="13" y="11" width="1" height="1" fill="#121210"/><rect x="15" y="11" width="1" height="1" fill="#121210"/><rect x="17" y="11" width="1" height="1" fill="#121210"/><rect x="19" y="11" width="1" height="1" fill="#121210"/><rect x="0" y="12" width="1" height="1" fill="#121210"/><rect x="2" y="12" width="1" height="1" fill="#121210"/><rect x="4" y="12" width="1" height="1" fill="#121210"/><rect x="6" y="12" width="1" height="1" fill="#121210"/><rect x="8" y="12" width="1" height="1" fill="#121210"/><rect x="9" y="12" width="1" height="1" fill="#121210"/><rect x="15" y="12" width="1" height="1" fill="#121210"/><rect x="18" y="12" width="1" height="1" fill="#121210"/><rect x="19" y="12" width="1" height="1" fill="#121210"/><rect x="20" y="12" width="1" height="1" fill="#121210"/><rect x="3" y="13" width="1" height="1" fill="#121210"/><rect x="5" y="13" width="1" height="1" fill="#121210"/><rect x="7" y="13" width="1" height="1" fill="#121210"/><rect x="8" y="13" width="1" height="1" fill="#121210"/><rect x="10" y="13" width="1" height="1" fill="#121210"/><rect x="15" y="13" width="1" height="1" fill="#121210"/><rect x="16" y="13" width="1" height="1" fill="#121210"/><rect x="0" y="14" width="1" height="1" fill="#121210"/><rect x="1" y="14" width="1" height="1" fill="#121210"/><rect x="2" y="14" width="1" height="1" fill="#121210"/><rect x="3" y="14" width="1" height="1" fill="#121210"/><rect x="4" y="14" width="1" height="1" fill="#121210"/><rect x="5" y="14" width="1" height="1" fill="#121210"/><rect x="6" y="14" width="1" height="1" fill="#121210"/><rect x="9" y="14" width="1" height="1" fill="#121210"/><rect x="10" y="14" width="1" height="1" fill="#121210"/><rect x="11" y="14" width="1" height="1" fill="#121210"/><rect x="12" y="14" width="1" height="1" fill="#121210"/><rect x="14" y="14" width="1" height="1" fill="#121210"/><rect x="15" y="14" width="1" height="1" fill="#121210"/><rect x="16" y="14" width="1" height="1" fill="#121210"/><rect x="17" y="14" width="1" height="1" fill="#121210"/><rect x="19" y="14" width="1" height="1" fill="#121210"/><rect x="0" y="15" width="1" height="1" fill="#121210"/><rect x="1" y="15" width="1" height="1" fill="#121210"/><rect x="2" y="15" width="1" height="1" fill="#121210"/><rect x="3" y="15" width="1" height="1" fill="#121210"/><rect x="4" y="15" width="1" height="1" fill="#121210"/><rect x="5" y="15" width="1" height="1" fill="#121210"/><rect x="6" y="15" width="1" height="1" fill="#121210"/><rect x="9" y="15" width="1" height="1" fill="#121210"/><rect x="10" y="15" width="1" height="1" fill="#121210"/><rect x="12" y="15" width="1" height="1" fill="#121210"/><rect x="13" y="15" width="1" height="1" fill="#121210"/><rect x="14" y="15" width="1" height="1" fill="#121210"/><rect x="18" y="15" width="1" height="1" fill="#121210"/><rect x="0" y="16" width="1" height="1" fill="#121210"/><rect x="1" y="16" width="1" height="1" fill="#121210"/><rect x="2" y="16" width="1" height="1" fill="#121210"/><rect x="3" y="16" width="1" height="1" fill="#121210"/><rect x="4" y="16" width="1" height="1" fill="#121210"/><rect x="5" y="16" width="1" height="1" fill="#121210"/><rect x="6" y="16" width="1" height="1" fill="#121210"/><rect x="7" y="16" width="1" height="1" fill="#121210"/><rect x="8" y="16" width="1" height="1" fill="#121210"/><rect x="9" y="16" width="1" height="1" fill="#121210"/><rect x="11" y="16" width="1" height="1" fill="#121210"/><rect x="13" y="16" width="1" height="1" fill="#121210"/><rect x="14" y="16" width="1" height="1" fill="#121210"/><rect x="18" y="16" width="1" height="1" fill="#121210"/><rect x="19" y="16" width="1" height="1" fill="#121210"/><rect x="0" y="17" width="1" height="1" fill="#121210"/><rect x="1" y="17" width="1" height="1" fill="#121210"/><rect x="2" y="17" width="1" height="1" fill="#121210"/><rect x="3" y="17" width="1" height="1" fill="#121210"/><rect x="4" y="17" width="1" height="1" fill="#121210"/><rect x="5" y="17" width="1" height="1" fill="#121210"/><rect x="6" y="17" width="1" height="1" fill="#121210"/><rect x="8" y="17" width="1" height="1" fill="#121210"/><rect x="11" y="17" width="1" height="1" fill="#121210"/><rect x="14" y="17" width="1" height="1" fill="#121210"/><rect x="17" y="17" width="1" height="1" fill="#121210"/><rect x="19" y="17" width="1" height="1" fill="#121210"/><rect x="0" y="18" width="1" height="1" fill="#121210"/><rect x="1" y="18" width="1" height="1" fill="#121210"/><rect x="2" y="18" width="1" height="1" fill="#121210"/><rect x="3" y="18" width="1" height="1" fill="#121210"/><rect x="4" y="18" width="1" height="1" fill="#121210"/><rect x="5" y="18" width="1" height="1" fill="#121210"/><rect x="6" y="18" width="1" height="1" fill="#121210"/><rect x="7" y="18" width="1" height="1" fill="#121210"/><rect x="10" y="18" width="1" height="1" fill="#121210"/><rect x="11" y="18" width="1" height="1" fill="#121210"/><rect x="12" y="18" width="1" height="1" fill="#121210"/><rect x="14" y="18" width="1" height="1" fill="#121210"/><rect x="15" y="18" width="1" height="1" fill="#121210"/><rect x="18" y="18" width="1" height="1" fill="#121210"/><rect x="0" y="19" width="1" height="1" fill="#121210"/><rect x="1" y="19" width="1" height="1" fill="#121210"/><rect x="2" y="19" width="1" height="1" fill="#121210"/><rect x="3" y="19" width="1" height="1" fill="#121210"/><rect x="4" y="19" width="1" height="1" fill="#121210"/><rect x="5" y="19" width="1" height="1" fill="#121210"/><rect x="6" y="19" width="1" height="1" fill="#121210"/><rect x="7" y="19" width="1" height="1" fill="#121210"/><rect x="8" y="19" width="1" height="1" fill="#121210"/><rect x="9" y="19" width="1" height="1" fill="#121210"/><rect x="10" y="19" width="1" height="1" fill="#121210"/><rect x="11" y="19" width="1" height="1" fill="#121210"/><rect x="13" y="19" width="1" height="1" fill="#121210"/><rect x="15" y="19" width="1" height="1" fill="#121210"/><rect x="17" y="19" width="1" height="1" fill="#121210"/><rect x="20" y="19" width="1" height="1" fill="#121210"/><rect x="0" y="20" width="1" height="1" fill="#121210"/><rect x="1" y="20" width="1" height="1" fill="#121210"/><rect x="2" y="20" width="1" height="1" fill="#121210"/><rect x="3" y="20" width="1" height="1" fill="#121210"/><rect x="4" y="20" width="1" height="1" fill="#121210"/><rect x="5" y="20" width="1" height="1" fill="#121210"/><rect x="6" y="20" width="1" height="1" fill="#121210"/><rect x="7" y="20" width="1" height="1" fill="#121210"/><rect x="8" y="20" width="1" height="1" fill="#121210"/><rect x="9" y="20" width="1" height="1" fill="#121210"/><rect x="11" y="20" width="1" height="1" fill="#121210"/><rect x="13" y="20" width="1" height="1" fill="#121210"/><rect x="14" y="20" width="1" height="1" fill="#121210"/><rect x="15" y="20" width="1" height="1" fill="#121210"/><rect x="16" y="20" width="1" height="1" fill="#121210"/><rect x="17" y="20" width="1" height="1" fill="#121210"/><rect x="19" y="20" width="1" height="1" fill="#121210"/></svg>
+                <svg id="kordSvg" viewBox="0 0 21 21" role="img" aria-label="KORD code for Bla$toff"><rect x="2" y="0" width="1" height="1" fill="#121210"/><rect x="3" y="0" width="1" height="1" fill="#121210"/><rect x="7" y="0" width="1" height="1" fill="#121210"/><rect x="8" y="0" width="1" height="1" fill="#121210"/><rect x="9" y="0" width="1" height="1" fill="#121210"/><rect x="10" y="0" width="1" height="1" fill="#121210"/><rect x="11" y="0" width="1" height="1" fill="#121210"/><rect x="14" y="0" width="1" height="1" fill="#121210"/><rect x="15" y="0" width="1" height="1" fill="#121210"/><rect x="16" y="0" width="1" height="1" fill="#121210"/><rect x="17" y="0" width="1" height="1" fill="#121210"/><rect x="18" y="0" width="1" height="1" fill="#121210"/><rect x="19" y="0" width="1" height="1" fill="#121210"/><rect x="20" y="0" width="1" height="1" fill="#121210"/><rect x="0" y="1" width="1" height="1" fill="#121210"/><rect x="2" y="1" width="1" height="1" fill="#121210"/><rect x="3" y="1" width="1" height="1" fill="#121210"/><rect x="4" y="1" width="1" height="1" fill="#121210"/><rect x="6" y="1" width="1" height="1" fill="#121210"/><rect x="7" y="1" width="1" height="1" fill="#121210"/><rect x="8" y="1" width="1" height="1" fill="#121210"/><rect x="9" y="1" width="1" height="1" fill="#121210"/><rect x="11" y="1" width="1" height="1" fill="#121210"/><rect x="12" y="1" width="1" height="1" fill="#121210"/><rect x="13" y="1" width="1" height="1" fill="#121210"/><rect x="14" y="1" width="1" height="1" fill="#121210"/><rect x="15" y="1" width="1" height="1" fill="#121210"/><rect x="16" y="1" width="1" height="1" fill="#121210"/><rect x="17" y="1" width="1" height="1" fill="#121210"/><rect x="18" y="1" width="1" height="1" fill="#121210"/><rect x="19" y="1" width="1" height="1" fill="#121210"/><rect x="20" y="1" width="1" height="1" fill="#121210"/><rect x="2" y="2" width="1" height="1" fill="#121210"/><rect x="3" y="2" width="1" height="1" fill="#121210"/><rect x="5" y="2" width="1" height="1" fill="#121210"/><rect x="8" y="2" width="1" height="1" fill="#121210"/><rect x="9" y="2" width="1" height="1" fill="#121210"/><rect x="11" y="2" width="1" height="1" fill="#121210"/><rect x="12" y="2" width="1" height="1" fill="#121210"/><rect x="14" y="2" width="1" height="1" fill="#121210"/><rect x="15" y="2" width="1" height="1" fill="#121210"/><rect x="16" y="2" width="1" height="1" fill="#121210"/><rect x="17" y="2" width="1" height="1" fill="#121210"/><rect x="18" y="2" width="1" height="1" fill="#121210"/><rect x="19" y="2" width="1" height="1" fill="#121210"/><rect x="20" y="2" width="1" height="1" fill="#121210"/><rect x="2" y="3" width="1" height="1" fill="#121210"/><rect x="5" y="3" width="1" height="1" fill="#121210"/><rect x="7" y="3" width="1" height="1" fill="#121210"/><rect x="10" y="3" width="1" height="1" fill="#121210"/><rect x="13" y="3" width="1" height="1" fill="#121210"/><rect x="14" y="3" width="1" height="1" fill="#121210"/><rect x="15" y="3" width="1" height="1" fill="#121210"/><rect x="16" y="3" width="1" height="1" fill="#121210"/><rect x="17" y="3" width="1" height="1" fill="#121210"/><rect x="18" y="3" width="1" height="1" fill="#121210"/><rect x="19" y="3" width="1" height="1" fill="#121210"/><rect x="20" y="3" width="1" height="1" fill="#121210"/><rect x="0" y="4" width="1" height="1" fill="#121210"/><rect x="2" y="4" width="1" height="1" fill="#121210"/><rect x="6" y="4" width="1" height="1" fill="#121210"/><rect x="8" y="4" width="1" height="1" fill="#121210"/><rect x="10" y="4" width="1" height="1" fill="#121210"/><rect x="11" y="4" width="1" height="1" fill="#121210"/><rect x="13" y="4" width="1" height="1" fill="#121210"/><rect x="14" y="4" width="1" height="1" fill="#121210"/><rect x="15" y="4" width="1" height="1" fill="#121210"/><rect x="16" y="4" width="1" height="1" fill="#121210"/><rect x="17" y="4" width="1" height="1" fill="#121210"/><rect x="18" y="4" width="1" height="1" fill="#121210"/><rect x="19" y="4" width="1" height="1" fill="#121210"/><rect x="20" y="4" width="1" height="1" fill="#121210"/><rect x="0" y="5" width="1" height="1" fill="#121210"/><rect x="2" y="5" width="1" height="1" fill="#121210"/><rect x="4" y="5" width="1" height="1" fill="#121210"/><rect x="6" y="5" width="1" height="1" fill="#121210"/><rect x="14" y="5" width="1" height="1" fill="#121210"/><rect x="15" y="5" width="1" height="1" fill="#121210"/><rect x="16" y="5" width="1" height="1" fill="#121210"/><rect x="17" y="5" width="1" height="1" fill="#121210"/><rect x="18" y="5" width="1" height="1" fill="#121210"/><rect x="19" y="5" width="1" height="1" fill="#121210"/><rect x="20" y="5" width="1" height="1" fill="#121210"/><rect x="0" y="6" width="1" height="1" fill="#121210"/><rect x="4" y="6" width="1" height="1" fill="#121210"/><rect x="5" y="6" width="1" height="1" fill="#121210"/><rect x="8" y="6" width="1" height="1" fill="#121210"/><rect x="13" y="6" width="1" height="1" fill="#121210"/><rect x="14" y="6" width="1" height="1" fill="#121210"/><rect x="15" y="6" width="1" height="1" fill="#121210"/><rect x="16" y="6" width="1" height="1" fill="#121210"/><rect x="17" y="6" width="1" height="1" fill="#121210"/><rect x="18" y="6" width="1" height="1" fill="#121210"/><rect x="19" y="6" width="1" height="1" fill="#121210"/><rect x="20" y="6" width="1" height="1" fill="#121210"/><rect x="1" y="7" width="1" height="1" fill="#121210"/><rect x="2" y="7" width="1" height="1" fill="#121210"/><rect x="3" y="7" width="1" height="1" fill="#121210"/><rect x="4" y="7" width="1" height="1" fill="#121210"/><rect x="7" y="7" width="1" height="1" fill="#121210"/><rect x="8" y="7" width="1" height="1" fill="#121210"/><rect x="10" y="7" width="1" height="1" fill="#121210"/><rect x="11" y="7" width="1" height="1" fill="#121210"/><rect x="13" y="7" width="1" height="1" fill="#121210"/><rect x="15" y="7" width="1" height="1" fill="#121210"/><rect x="16" y="7" width="1" height="1" fill="#121210"/><rect x="17" y="7" width="1" height="1" fill="#121210"/><rect x="19" y="7" width="1" height="1" fill="#121210"/><rect x="1" y="8" width="1" height="1" fill="#121210"/><rect x="2" y="8" width="1" height="1" fill="#121210"/><rect x="6" y="8" width="1" height="1" fill="#121210"/><rect x="10" y="8" width="1" height="1" fill="#121210"/><rect x="14" y="8" width="1" height="1" fill="#121210"/><rect x="15" y="8" width="1" height="1" fill="#121210"/><rect x="18" y="8" width="1" height="1" fill="#121210"/><rect x="20" y="8" width="1" height="1" fill="#121210"/><rect x="2" y="9" width="1" height="1" fill="#121210"/><rect x="3" y="9" width="1" height="1" fill="#121210"/><rect x="6" y="9" width="1" height="1" fill="#121210"/><rect x="8" y="9" width="1" height="1" fill="#121210"/><rect x="9" y="9" width="1" height="1" fill="#121210"/><rect x="12" y="9" width="1" height="1" fill="#121210"/><rect x="13" y="9" width="1" height="1" fill="#121210"/><rect x="15" y="9" width="1" height="1" fill="#121210"/><rect x="16" y="9" width="1" height="1" fill="#121210"/><rect x="17" y="9" width="1" height="1" fill="#121210"/><rect x="18" y="9" width="1" height="1" fill="#121210"/><rect x="19" y="9" width="1" height="1" fill="#121210"/><rect x="0" y="10" width="1" height="1" fill="#121210"/><rect x="1" y="10" width="1" height="1" fill="#121210"/><rect x="2" y="10" width="1" height="1" fill="#121210"/><rect x="3" y="10" width="1" height="1" fill="#121210"/><rect x="4" y="10" width="1" height="1" fill="#121210"/><rect x="5" y="10" width="1" height="1" fill="#121210"/><rect x="6" y="10" width="1" height="1" fill="#121210"/><rect x="7" y="10" width="1" height="1" fill="#121210"/><rect x="9" y="10" width="1" height="1" fill="#121210"/><rect x="11" y="10" width="1" height="1" fill="#121210"/><rect x="16" y="10" width="1" height="1" fill="#121210"/><rect x="18" y="10" width="1" height="1" fill="#121210"/><rect x="20" y="10" width="1" height="1" fill="#121210"/><rect x="3" y="11" width="1" height="1" fill="#121210"/><rect x="8" y="11" width="1" height="1" fill="#121210"/><rect x="9" y="11" width="1" height="1" fill="#121210"/><rect x="10" y="11" width="1" height="1" fill="#121210"/><rect x="11" y="11" width="1" height="1" fill="#121210"/><rect x="12" y="11" width="1" height="1" fill="#121210"/><rect x="13" y="11" width="1" height="1" fill="#121210"/><rect x="15" y="11" width="1" height="1" fill="#121210"/><rect x="17" y="11" width="1" height="1" fill="#121210"/><rect x="19" y="11" width="1" height="1" fill="#121210"/><rect x="0" y="12" width="1" height="1" fill="#121210"/><rect x="2" y="12" width="1" height="1" fill="#121210"/><rect x="4" y="12" width="1" height="1" fill="#121210"/><rect x="6" y="12" width="1" height="1" fill="#121210"/><rect x="8" y="12" width="1" height="1" fill="#121210"/><rect x="9" y="12" width="1" height="1" fill="#121210"/><rect x="15" y="12" width="1" height="1" fill="#121210"/><rect x="18" y="12" width="1" height="1" fill="#121210"/><rect x="19" y="12" width="1" height="1" fill="#121210"/><rect x="20" y="12" width="1" height="1" fill="#121210"/><rect x="3" y="13" width="1" height="1" fill="#121210"/><rect x="5" y="13" width="1" height="1" fill="#121210"/><rect x="7" y="13" width="1" height="1" fill="#121210"/><rect x="8" y="13" width="1" height="1" fill="#121210"/><rect x="10" y="13" width="1" height="1" fill="#121210"/><rect x="15" y="13" width="1" height="1" fill="#121210"/><rect x="16" y="13" width="1" height="1" fill="#121210"/><rect x="0" y="14" width="1" height="1" fill="#121210"/><rect x="1" y="14" width="1" height="1" fill="#121210"/><rect x="2" y="14" width="1" height="1" fill="#121210"/><rect x="3" y="14" width="1" height="1" fill="#121210"/><rect x="4" y="14" width="1" height="1" fill="#121210"/><rect x="5" y="14" width="1" height="1" fill="#121210"/><rect x="6" y="14" width="1" height="1" fill="#121210"/><rect x="9" y="14" width="1" height="1" fill="#121210"/><rect x="10" y="14" width="1" height="1" fill="#121210"/><rect x="11" y="14" width="1" height="1" fill="#121210"/><rect x="12" y="14" width="1" height="1" fill="#121210"/><rect x="14" y="14" width="1" height="1" fill="#121210"/><rect x="15" y="14" width="1" height="1" fill="#121210"/><rect x="16" y="14" width="1" height="1" fill="#121210"/><rect x="17" y="14" width="1" height="1" fill="#121210"/><rect x="19" y="14" width="1" height="1" fill="#121210"/><rect x="0" y="15" width="1" height="1" fill="#121210"/><rect x="1" y="15" width="1" height="1" fill="#121210"/><rect x="2" y="15" width="1" height="1" fill="#121210"/><rect x="3" y="15" width="1" height="1" fill="#121210"/><rect x="4" y="15" width="1" height="1" fill="#121210"/><rect x="5" y="15" width="1" height="1" fill="#121210"/><rect x="6" y="15" width="1" height="1" fill="#121210"/><rect x="9" y="15" width="1" height="1" fill="#121210"/><rect x="10" y="15" width="1" height="1" fill="#121210"/><rect x="12" y="15" width="1" height="1" fill="#121210"/><rect x="13" y="15" width="1" height="1" fill="#121210"/><rect x="14" y="15" width="1" height="1" fill="#121210"/><rect x="18" y="15" width="1" height="1" fill="#121210"/><rect x="0" y="16" width="1" height="1" fill="#121210"/><rect x="1" y="16" width="1" height="1" fill="#121210"/><rect x="2" y="16" width="1" height="1" fill="#121210"/><rect x="3" y="16" width="1" height="1" fill="#121210"/><rect x="4" y="16" width="1" height="1" fill="#121210"/><rect x="5" y="16" width="1" height="1" fill="#121210"/><rect x="6" y="16" width="1" height="1" fill="#121210"/><rect x="7" y="16" width="1" height="1" fill="#121210"/><rect x="8" y="16" width="1" height="1" fill="#121210"/><rect x="9" y="16" width="1" height="1" fill="#121210"/><rect x="11" y="16" width="1" height="1" fill="#121210"/><rect x="13" y="16" width="1" height="1" fill="#121210"/><rect x="14" y="16" width="1" height="1" fill="#121210"/><rect x="18" y="16" width="1" height="1" fill="#121210"/><rect x="19" y="16" width="1" height="1" fill="#121210"/><rect x="0" y="17" width="1" height="1" fill="#121210"/><rect x="1" y="17" width="1" height="1" fill="#121210"/><rect x="2" y="17" width="1" height="1" fill="#121210"/><rect x="3" y="17" width="1" height="1" fill="#121210"/><rect x="4" y="17" width="1" height="1" fill="#121210"/><rect x="5" y="17" width="1" height="1" fill="#121210"/><rect x="6" y="17" width="1" height="1" fill="#121210"/><rect x="8" y="17" width="1" height="1" fill="#121210"/><rect x="11" y="17" width="1" height="1" fill="#121210"/><rect x="14" y="17" width="1" height="1" fill="#121210"/><rect x="17" y="17" width="1" height="1" fill="#121210"/><rect x="19" y="17" width="1" height="1" fill="#121210"/><rect x="0" y="18" width="1" height="1" fill="#121210"/><rect x="1" y="18" width="1" height="1" fill="#121210"/><rect x="2" y="18" width="1" height="1" fill="#121210"/><rect x="3" y="18" width="1" height="1" fill="#121210"/><rect x="4" y="18" width="1" height="1" fill="#121210"/><rect x="5" y="18" width="1" height="1" fill="#121210"/><rect x="6" y="18" width="1" height="1" fill="#121210"/><rect x="7" y="18" width="1" height="1" fill="#121210"/><rect x="10" y="18" width="1" height="1" fill="#121210"/><rect x="11" y="18" width="1" height="1" fill="#121210"/><rect x="12" y="18" width="1" height="1" fill="#121210"/><rect x="14" y="18" width="1" height="1" fill="#121210"/><rect x="15" y="18" width="1" height="1" fill="#121210"/><rect x="18" y="18" width="1" height="1" fill="#121210"/><rect x="0" y="19" width="1" height="1" fill="#121210"/><rect x="1" y="19" width="1" height="1" fill="#121210"/><rect x="2" y="19" width="1" height="1" fill="#121210"/><rect x="3" y="19" width="1" height="1" fill="#121210"/><rect x="4" y="19" width="1" height="1" fill="#121210"/><rect x="5" y="19" width="1" height="1" fill="#121210"/><rect x="6" y="19" width="1" height="1" fill="#121210"/><rect x="7" y="19" width="1" height="1" fill="#121210"/><rect x="8" y="19" width="1" height="1" fill="#121210"/><rect x="9" y="19" width="1" height="1" fill="#121210"/><rect x="10" y="19" width="1" height="1" fill="#121210"/><rect x="11" y="19" width="1" height="1" fill="#121210"/><rect x="13" y="19" width="1" height="1" fill="#121210"/><rect x="15" y="19" width="1" height="1" fill="#121210"/><rect x="17" y="19" width="1" height="1" fill="#121210"/><rect x="20" y="19" width="1" height="1" fill="#121210"/><rect x="0" y="20" width="1" height="1" fill="#121210"/><rect x="1" y="20" width="1" height="1" fill="#121210"/><rect x="2" y="20" width="1" height="1" fill="#121210"/><rect x="3" y="20" width="1" height="1" fill="#121210"/><rect x="4" y="20" width="1" height="1" fill="#121210"/><rect x="5" y="20" width="1" height="1" fill="#121210"/><rect x="6" y="20" width="1" height="1" fill="#121210"/><rect x="7" y="20" width="1" height="1" fill="#121210"/><rect x="8" y="20" width="1" height="1" fill="#121210"/><rect x="9" y="20" width="1" height="1" fill="#121210"/><rect x="11" y="20" width="1" height="1" fill="#121210"/><rect x="13" y="20" width="1" height="1" fill="#121210"/><rect x="14" y="20" width="1" height="1" fill="#121210"/><rect x="15" y="20" width="1" height="1" fill="#121210"/><rect x="16" y="20" width="1" height="1" fill="#121210"/><rect x="17" y="20" width="1" height="1" fill="#121210"/><rect x="19" y="20" width="1" height="1" fill="#121210"/></svg>
               </div>
               <div>
-                <h2>Your DOT</h2>
-                <p class="small">Every account gets a scannable DOT. Put it on a flyer, a shirt or a stage screen.</p>
+                <h2>Your KORD</h2>
+                <p class="small">Every account gets a scannable KORD. Put it on a flyer, a shirt or a stage screen.</p>
                 <div class="hero-act">
-                  <button class="btn btn--sm" type="button" id="dotCopy">Copy DOT link</button>
+                  <button class="btn btn--sm" type="button" id="kordCopy">Copy KORD link</button>
                 </div>
               </div>
             </div>
@@ -812,7 +1002,61 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
         </div>
 
         <div class="sect">
-          <p class="empty">Tides and your recent history arrive in the next five screens of this preview.</p>
+          <div class="sect-head"><h2>Pressings</h2><span class="small">2 digital vinyls</span></div>
+          <div class="press-grid">
+            <article class="pressing" data-pressing="1">
+              <div class="pressing-art" aria-hidden="true">
+                <div class="pressing-sleeve"><span>WAV-0001</span><b>MAD 4</b></div>
+                <div class="pressing-disc"></div>
+              </div>
+              <div class="pressing-meta">
+                <b>MAD 4</b>
+                <span>Bla$toff, digital single</span>
+                <dl class="press-facts">
+                  <div><dt>Catalogue</dt><dd>WAV-0001</dd></div>
+                  <div><dt>Speed</dt><dd>33⅓</dd></div>
+                  <div><dt>Pressed</dt><dd>Dec 8, 2026</dd></div>
+                </dl>
+                <div class="hero-act">
+                  <button class="btn btn--sm" type="button" data-play="1">Play</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-collect="1" aria-pressed="false">Collect</button>
+                </div>
+              </div>
+            </article>
+            <article class="pressing" data-pressing="2">
+              <div class="pressing-art" aria-hidden="true">
+                <div class="pressing-sleeve"><span>WAV-0004</span><b>DOING ME</b></div>
+                <div class="pressing-disc"></div>
+              </div>
+              <div class="pressing-meta">
+                <b>DOING ME</b>
+                <span>Bla$toff, digital single</span>
+                <dl class="press-facts">
+                  <div><dt>Catalogue</dt><dd>WAV-0004</dd></div>
+                  <div><dt>Speed</dt><dd>33⅓</dd></div>
+                  <div><dt>Pressed</dt><dd>Dec 8, 2026</dd></div>
+                </dl>
+                <div class="hero-act">
+                  <button class="btn btn--sm" type="button" data-play="2">Play</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-collect="2" aria-pressed="false">Collect</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="press-studio">
+            <span class="small">Pressing pattern</span>
+            <div class="swatches" role="group" aria-label="Pressing pattern">
+              <button type="button" class="swatch" data-pattern="classic" aria-pressed="true"><i class="sw sw-classic" aria-hidden="true"></i>Classic</button>
+              <button type="button" class="swatch" data-pattern="splatter" aria-pressed="false"><i class="sw sw-splatter" aria-hidden="true"></i>Splatter</button>
+              <button type="button" class="swatch" data-pattern="marble" aria-pressed="false"><i class="sw sw-marble" aria-hidden="true"></i>Marble</button>
+              <button type="button" class="swatch" data-pattern="tide" aria-pressed="false"><i class="sw sw-tide" aria-hidden="true"></i>Tide</button>
+            </div>
+          </div>
+          <p class="note">Digital vinyls are sample pressings in this preview. Catalogue numbers are real; pressing dates and patterns are sample data.</p>
+        </div>
+
+        <div class="sect">
+          <p class="note">Tides have their own screen. Recent plays show in You.</p>
         </div>
       </div>
     </section>
@@ -846,13 +1090,13 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
         <div class="sect">
           <form class="card" id="releaseForm" novalidate>
             <h2>Start a release</h2>
-            <p class="small">Four fields, then the release desk opens with your details filled in.</p>
+            <p class="small">Four fields, then the Release desk opens with your details filled in.</p>
             <div class="form-grid">
               <div class="field"><label for="relArtist">Artist name</label><input id="relArtist" name="artist" value="Bla$toff" autocomplete="organization"></div>
               <div class="field"><label for="relTrack">Track title</label><input id="relTrack" name="track" placeholder="MAD 4" autocomplete="off"></div>
               <div class="field"><label for="relEmail">Email</label><input id="relEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
               <div class="field"><label for="relDate">Release date</label><input id="relDate" name="date" type="date"></div>
-              <div class="full"><button class="btn btn--lime" type="submit">Open the release desk</button></div>
+              <div class="full"><button class="btn btn--lime" type="submit">Open the Release desk</button></div>
             </div>
             <p class="note" id="releaseStatus" role="status" aria-live="polite">This preview has no server. Pressing the button checks your fields and tells you what the live desk would do. Nothing is sent.</p>
           </form>
@@ -871,7 +1115,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
             <button class="btn btn--lime" type="button" id="newTide">New Tide</button>
           </div>
         </div>
-        <div class="tides3">
+        <div class="tides3" id="tideList">
           <article class="tide">
             <div class="tide-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="tide-body">
@@ -937,6 +1181,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
             </div>
             <div class="hero-act">
               <button class="btn btn--lime btn--sm" type="button" id="tipBtn">Tip Bla$toff</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-follow="Bla$toff" aria-pressed="false">Follow</button>
               <a class="btn btn--ghost btn--sm" href="#/live" data-nav="live">See shows</a>
             </div>
           </div>
@@ -974,13 +1219,13 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
         <div class="rows" style="border-top:0;gap:.6rem">
           <article class="show">
             <div class="show-date"><b>12</b><span>Dec, Sat</span></div>
-            <div class="show-meta"><b>West Coast Preview, night one</b><span>Portland, Oregon. Doors 7pm. Sample listing.</span></div>
-            <div class="show-act"><button class="btn btn--sm" type="button" data-show="West Coast Preview, night one" data-meta="12 December, Portland. Doors 7pm.">Tickets</button></div>
+            <div class="show-meta"><b>West Coast Preview, night one</b><span>Portland, Oregon. Doors 7 pm. Sample listing.</span></div>
+            <div class="show-act"><button class="btn btn--sm" type="button" data-show="West Coast Preview, night one" data-meta="December 12, Portland. Doors 7 pm.">Tickets</button></div>
           </article>
           <article class="show">
             <div class="show-date"><b>19</b><span>Dec, Sat</span></div>
-            <div class="show-meta"><b>West Coast Preview, night two</b><span>Eugene, Oregon. Doors 8pm. Sample listing.</span></div>
-            <div class="show-act"><button class="btn btn--sm" type="button" data-show="West Coast Preview, night two" data-meta="19 December, Eugene. Doors 8pm.">Tickets</button></div>
+            <div class="show-meta"><b>West Coast Preview, night two</b><span>Eugene, Oregon. Doors 8 pm. Sample listing.</span></div>
+            <div class="show-act"><button class="btn btn--sm" type="button" data-show="West Coast Preview, night two" data-meta="December 19, Eugene. Doors 8 pm.">Tickets</button></div>
           </article>
           <article class="show">
             <div class="show-date"><b>08</b><span>Jan, Fri</span></div>
@@ -1003,8 +1248,14 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
         <div class="split">
           <div class="deck">
             <div class="vinyl-wrap">
+              <svg class="tonearm" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ta-base" cx="84" cy="16" r="8.4"/>
+                <path class="ta-tube" d="M84 16 L58 70"/>
+                <rect class="ta-head" x="50.4" y="68" width="15.4" height="7.6" rx="2" transform="rotate(28 58 72)"/>
+                <circle class="ta-pin" cx="84" cy="16" r="2.1"/>
+              </svg>
               <div class="vinyl" aria-hidden="true">
-                <div class="vinyl-label"><b>Booth</b><span>33⅓ rpm</span></div>
+                <div class="vinyl-label"><b>Booth</b><span id="boothRpm">33⅓ RPM</span></div>
                 <div class="vinyl-hole"></div>
               </div>
             </div>
@@ -1045,7 +1296,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
         <div class="view-head">
           <div>
             <h1 id="you-h" tabindex="-1">You</h1>
-            <p>Your profile, your DOT and the settings that change this preview.</p>
+            <p>Your profile, your KORD and the settings that change this preview.</p>
           </div>
         </div>
         <div class="split">
@@ -1063,7 +1314,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
               <div><b>2</b><span>followers</span></div>
             </div>
             <div class="hero-act">
-              <button class="btn btn--lime btn--sm" type="button" id="signIn">Sign in</button>
+              <button class="btn btn--lime btn--sm" type="button" id="signIn">Log in</button>
               <a class="btn btn--ghost btn--sm" href="#/library" data-nav="library">Library</a>
             </div>
           </div>
@@ -1073,8 +1324,15 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
             <div class="hero-act">
               <button class="btn btn--sm" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button>
             </div>
-            <p class="small">Sign in, followers and tips are not connected in this preview.</p>
+            <p class="small">Log in, followers and tips are not connected in this preview.</p>
           </aside>
+        </div>
+        <div class="sect">
+          <div class="card">
+            <div class="sect-head"><h2>Recent</h2><span class="small">This browser</span></div>
+            <ul class="hist" id="recentList"><li class="small">Nothing played in this browser yet.</li></ul>
+            <p class="small">Space plays and pauses. Left and right seek five seconds. M mutes, N skips, slash focuses search.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1082,31 +1340,55 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
   </main>
   <footer class="foot">
     <div class="wrap foot-in">
-      <span class="foot-brand"><svg aria-hidden="true"><use href="#i-mark"/></svg>AUX KORD</span>
-      <p>Independent music, made in Oregon by DOTWAVE LLC.</p>
-      <p>Preview built from the live catalogue. Demo audio is synthesised in the browser.</p>
+      <div class="foot-lock">
+        <svg class="brand-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+        <div>
+          <span class="foot-word">AUX KORD</span>
+          <p class="foot-tag">Independent music from Oregon, on the record.</p>
+        </div>
+      </div>
+      <div class="foot-notes">
+        <p>Made in Oregon by DOTWAVE LLC.</p>
+        <p>Preview built from the live catalogue, December 8, 2026. Demo audio is synthesized in the browser.</p>
+      </div>
     </div>
   </footer>
 </div>
 
-<div class="pbar" id="pbar">
-  <button class="pb-play" id="pbPlay" type="button" aria-label="Play">
-    <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
-    <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
-  </button>
-  <div class="pb-now">
-    <div class="pb-art" aria-hidden="true"></div>
-    <div class="pb-meta"><b id="pbTitle">MAD 4</b><span id="pbArtist">Bla$toff, demo audio</span></div>
+<div class="pbar" id="pbar" role="region" aria-label="Player">
+  <div class="pb-transport">
+    <button type="button" id="pbPrev" aria-label="Previous track" aria-keyshortcuts="P">
+      <svg aria-hidden="true"><use href="#i-prev"/></svg>
+    </button>
+    <button class="pb-play" id="pbPlay" type="button" aria-label="Play" aria-keyshortcuts="Space">
+      <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
+      <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+    </button>
+    <button type="button" id="pbNext" aria-label="Next track" aria-keyshortcuts="N">
+      <svg aria-hidden="true"><use href="#i-next"/></svg>
+    </button>
   </div>
+  <button class="pb-now" id="pbDeck" type="button" aria-label="Open now playing">
+    <span class="pb-deck" aria-hidden="true">
+      <span class="pb-disc"></span>
+      <span class="pb-jacket"><b>AK</b></span>
+    </span>
+    <span class="pb-meta"><b id="pbTitle">MAD 4</b><span id="pbArtist">Bla$toff, demo audio</span></span>
+  </button>
   <div class="pb-mid">
     <span class="pb-time" id="pbPos">0:00</span>
-    <input class="pb-seek" id="pbSeek" type="range" min="0" max="153" value="0" step="1" aria-label="Seek">
+    <input class="pb-seek" id="pbSeek" type="range" min="0" max="153" value="0" step="1" aria-label="Seek through track" aria-valuetext="0:00 of 2:33" aria-keyshortcuts="ArrowLeft ArrowRight">
     <span class="pb-time" id="pbDur">2:33</span>
   </div>
   <div class="pb-tools">
-    <button type="button" id="pbNext" aria-label="Next track"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button class="pb-mute" type="button" id="pbMute" aria-label="Mute" aria-pressed="false" aria-keyshortcuts="M">
+      <svg class="i-on" aria-hidden="true"><use href="#i-vol"/></svg>
+      <svg class="i-off" aria-hidden="true"><use href="#i-mute"/></svg>
+    </button>
+    <input class="pb-vol" id="pbVol" type="range" min="0" max="1" step="0.01" value="0.4" aria-label="Volume" aria-valuetext="40%" aria-keyshortcuts="ArrowUp ArrowDown">
     <span class="pb-code" id="pbCode">WAV-0001</span>
   </div>
+  <p class="sr-only" id="pbAnnounce" role="status" aria-live="polite"></p>
 </div>
 
 <nav class="tabbar" aria-label="Screens">
@@ -1120,7 +1402,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 <dialog class="sheet" id="moreSheet" aria-label="All screens">
   <div class="sheet-in">
     <div class="sheet-head">
-      <div><h2>Screens</h2><p>Five of ten screens in this preview.</p></div>
+      <div class="sheet-brandhead"><svg class="brand-logo" aria-hidden="true"><use href="#i-logo"/></svg><div><h2>Screens</h2><p>Ten screens, all working in this preview.</p></div></div>
       <button class="sheet-x" type="button" data-close aria-label="Close">&#215;</button>
     </div>
     <ul class="morelist">
@@ -1129,8 +1411,13 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
       <li><a href="#/surfing" data-nav="surfing"><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg>Surfing</a></li>
       <li><a href="#/library" data-nav="library"><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg>Library</a></li>
       <li><a href="#/release" data-nav="release"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Release</a></li>
+      <li><a href="#/tides" data-nav="tides"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Tides</a></li>
+      <li><a href="#/creators" data-nav="creators"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Creators</a></li>
+      <li><a href="#/live" data-nav="live"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>Live</a></li>
+      <li><a href="#/booth" data-nav="booth"><svg class="ico" aria-hidden="true"><use href="#i-platter"/></svg>Booth</a></li>
+      <li><a href="#/you" data-nav="you"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>You</a></li>
     </ul>
-    <p class="sheet-note">Tides, Creators, Live, Booth and You follow in the next pass.</p>
+    <p class="sheet-note">Saved tracks, follows, volume and the now playing deck work in this preview.</p>
   </div>
 </dialog>
 
@@ -1162,6 +1449,47 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     </div>
   </dialog>
 
+  <dialog class="sheet sheet--np" id="npSheet" aria-label="Now playing">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <div><h2 id="npTitle">MAD 4</h2><p id="npArtist">Bla$toff, WAV-0001, demo audio</p></div>
+        <button class="sheet-x" type="button" data-close aria-label="Close">&#215;</button>
+      </div>
+      <div class="np-body">
+        <div class="np-deck">
+          <div class="vinyl-wrap">
+            <svg class="tonearm" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ta-base" cx="84" cy="16" r="8.4"/>
+                <path class="ta-tube" d="M84 16 L58 70"/>
+                <rect class="ta-head" x="50.4" y="68" width="15.4" height="7.6" rx="2" transform="rotate(28 58 72)"/>
+                <circle class="ta-pin" cx="84" cy="16" r="2.1"/>
+              </svg>
+            <div class="vinyl" aria-hidden="true">
+              <div class="vinyl-label">
+
+                <b id="npLabelTitle">MAD 4</b>
+                <span id="npLabelSpeed">Side A, 33⅓ RPM</span>
+              </div>
+              <div class="vinyl-hole"></div>
+            </div>
+          </div>
+        </div>
+        <div class="np-side">
+          <div class="np-actions">
+            <button class="btn btn--sm" type="button" id="npLike" aria-pressed="false">Save</button>
+            <button class="btn btn--sm" type="button" id="npShare">Share</button>
+            <button class="btn btn--sm" type="button" data-close>Close</button>
+          </div>
+          <h3>Queue</h3>
+          <ul class="np-queue" id="npQueue"></ul>
+          <h3>Lyrics</h3>
+          <div class="np-lyrics" id="npLyrics"></div>
+          <p class="np-note" id="npLyricNote"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>/* AUX KORD revamp preview. No network, no storage of personal data. */
@@ -1184,15 +1512,15 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
   /* ---------------- router ---------------- */
   var titles = {
     home: "AUX KORD",
-    discover: "Discover, AUX KORD",
-    surfing: "Surfing, AUX KORD",
-    library: "Library, AUX KORD",
-    release: "Release, AUX KORD",
-    tides: "Tides, AUX KORD",
-    creators: "Creators, AUX KORD",
-    live: "Live, AUX KORD",
-    booth: "Booth, AUX KORD",
-    you: "You, AUX KORD"
+    discover: "Discover | AUX KORD",
+    surfing: "Surfing | AUX KORD",
+    library: "Library | AUX KORD",
+    release: "Release | AUX KORD",
+    tides: "Tides | AUX KORD",
+    creators: "Creators | AUX KORD",
+    live: "Live | AUX KORD",
+    booth: "Booth | AUX KORD",
+    you: "You | AUX KORD"
   };
   var views = $$("[data-view]");
   var navs = $$("[data-nav]");
@@ -1251,7 +1579,8 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     if (!C) return null;
     ctx = new C();
     master = ctx.createGain();
-    master.gain.value = 0.2;
+    master.gain.value = 0.5 * (state.volume == null ? 0.4 : state.volume);
+    if (state.muted) master.gain.value = 0;
     master.connect(ctx.destination);
     return ctx;
   }
@@ -1297,7 +1626,8 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 
   function schedule() {
     var track = TRACKS[state.id];
-    var eighth = 60 / track.bpm / 2;
+    var rate = ((state.rpm || 33.333) / 33.333) * (1 + (state.pitch || 0) / 100);
+    var eighth = 60 / (track.bpm * rate) / 2;
     while (nextTime < ctx.currentTime + 0.12) {
       var at = nextTime;
       var bar = Math.floor(step / 8) % 4;
@@ -1307,11 +1637,11 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
       if (step % 8 === 4) drum("snare", at);
       if (step % 2 === 0) {
         var degree = track.scale[(step / 2 + bar) % track.scale.length];
-        note(track.root * Math.pow(2, degree / 12), at, eighth * 1.6, "triangle", 0.22);
+        note(track.root * Math.pow(2, degree / 12) * rate, at, eighth * 1.6, "triangle", 0.22);
       }
       if (bar === 3 && step % 2 === 1) {
         var lead = track.scale[(step + 2) % track.scale.length];
-        note(track.root * 4 * Math.pow(2, lead / 12), at, eighth * 0.7, "sine", 0.05);
+        note(track.root * 4 * Math.pow(2, lead / 12) * rate, at, eighth * 0.7, "sine", 0.05);
       }
       step++;
       nextTime += eighth;
@@ -1330,6 +1660,8 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     $("#pbCode").textContent = track.code;
     $("#pbDur").textContent = clock(track.duration);
     $("#pbSeek").max = String(track.duration);
+    $("#pbSeek").setAttribute("aria-valuetext", clock(state.elapsed) + " of " + clock(track.duration));
+    syncMedia();
     $$("[data-track]").forEach(function (el) {
       el.classList.toggle("is-current", Number(el.getAttribute("data-track")) === state.id && state.playing);
     });
@@ -1341,19 +1673,72 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   }
 
+  function announce(text) {
+    var el = $("#pbAnnounce");
+    if (el) el.textContent = text;
+  }
+
+  function syncMedia() {
+    if (!("mediaSession" in navigator)) return;
+    var track = TRACKS[state.id];
+    try {
+      if (typeof MediaMetadata !== "undefined") {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist, album: "AUX KORD" });
+      }
+      navigator.mediaSession.playbackState = state.playing ? "playing" : "paused";
+    } catch (e) {}
+  }
+
+  function mediaHandlers() {
+    if (!("mediaSession" in navigator)) return;
+    var ms = navigator.mediaSession;
+    function set(action, fn) { try { ms.setActionHandler(action, fn); } catch (e) {} }
+    set("play", function () { play(); });
+    set("pause", function () { pause(); });
+    set("previoustrack", function () { prev(); });
+    set("nexttrack", function () { next(); });
+    set("seekbackward", function (details) { seekTo(state.elapsed - ((details && details.seekOffset) || 10)); });
+    set("seekforward", function (details) { seekTo(state.elapsed + ((details && details.seekOffset) || 10)); });
+    set("seekto", function (details) { if (details && typeof details.seekTime === "number") seekTo(details.seekTime); });
+  }
+
+  function seekTo(seconds) {
+    var track = TRACKS[state.id];
+    state.elapsed = Math.max(0, Math.min(track.duration, Number(seconds) || 0));
+    state.offset = state.elapsed;
+    state.started = ctx ? ctx.currentTime : 0;
+    $("#pbSeek").value = String(state.elapsed);
+    $("#pbPos").textContent = clock(state.elapsed);
+    $("#pbSeek").setAttribute("aria-valuetext", clock(state.elapsed) + " of " + clock(track.duration));
+  }
+
   function tick() {
     if (!state.playing) return;
     var now = ctx ? ctx.currentTime : 0;
     state.elapsed = Math.min(TRACKS[state.id].duration, now - state.started + state.offset);
     $("#pbPos").textContent = clock(state.elapsed);
-    $("#pbSeek").value = String(state.elapsed);
+    var seek = $("#pbSeek");
+    seek.value = String(state.elapsed);
+    var seekText = clock(state.elapsed) + " of " + clock(TRACKS[state.id].duration);
+    if (seek.getAttribute("aria-valuetext") !== seekText) seek.setAttribute("aria-valuetext", seekText);
     if (state.elapsed >= TRACKS[state.id].duration) next();
     else requestAnimationFrame(tick);
   }
 
   function play(id) {
     if (!audio()) { toast("This browser has no audio support."); return; }
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state === "suspended") {
+      var resumed = ctx.resume();
+      if (resumed && resumed.catch) resumed.catch(function () {});
+      setTimeout(function () {
+        if (state.playing && ctx && ctx.state === "suspended") {
+          state.playing = false;
+          clearTimeout(lookahead);
+          paint();
+          toast("Audio is blocked by the browser. Press Play to start it.");
+        }
+      }, 600);
+    }
     if (id && id !== state.id) {
       state.id = id;
       state.elapsed = 0;
@@ -1368,6 +1753,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     schedule();
     paint();
     requestAnimationFrame(tick);
+    announce("Playing " + TRACKS[state.id].title + " by " + TRACKS[state.id].artist + ".");
   }
 
   function pause() {
@@ -1376,6 +1762,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     clearTimeout(lookahead);
     state.offset = state.elapsed;
     paint();
+    announce("Paused.");
   }
 
   function next() {
@@ -1389,18 +1776,30 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     $("#pbSeek").value = "0";
     paint();
     if (wasPlaying) play();
+    else announce("Ready: " + TRACKS[state.id].title + " by " + TRACKS[state.id].artist + ".");
+  }
+
+  function prev() {
+    if (state.elapsed > 3) { seekTo(0); return; }
+    var wasPlaying = state.playing;
+    state.playing = false;
+    clearTimeout(lookahead);
+    state.id = state.id === 1 ? 2 : 1;
+    state.elapsed = 0;
+    state.offset = 0;
+    $("#pbPos").textContent = "0:00";
+    $("#pbSeek").value = "0";
+    paint();
+    if (wasPlaying) play();
+    else announce("Ready: " + TRACKS[state.id].title + " by " + TRACKS[state.id].artist + ".");
   }
 
   function toggle() { if (state.playing) pause(); else play(); }
 
   $("#pbPlay").addEventListener("click", toggle);
-  $("#pbNext").addEventListener("click", function () { next(); play(); });
-  $("#pbSeek").addEventListener("input", function () {
-    state.elapsed = Number(this.value);
-    state.offset = state.elapsed;
-    state.started = ctx ? ctx.currentTime : 0;
-    $("#pbPos").textContent = clock(state.elapsed);
-  });
+  $("#pbNext").addEventListener("click", next);
+  $("#pbPrev").addEventListener("click", prev);
+  $("#pbSeek").addEventListener("input", function () { seekTo(Number(this.value)); });
 
   document.addEventListener("click", function (event) {
     if (event.target.closest("a[href]")) return;
@@ -1436,6 +1835,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     play();
   });
 
+  mediaHandlers();
   paint();
 
   /* ---------------- discover filters ---------------- */
@@ -1489,9 +1889,9 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     });
   }
 
-  /* ---------------- DOT ---------------- */
-  var dot = $("#dotSvg");
-  if (dot && dot.childElementCount <= 1) {
+  /* ---------------- KORD ---------------- */
+  var kord = $("#kordSvg");
+  if (kord && kord.childElementCount <= 1) {
     var seed = 7;
     for (var y = 0; y < 21; y++) {
       for (var x = 0; x < 21; x++) {
@@ -1504,14 +1904,19 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
         r.setAttribute("width", "1");
         r.setAttribute("height", "1");
         r.setAttribute("fill", "#121210");
-        dot.appendChild(r);
+        kord.appendChild(r);
       }
     }
   }
 
-  var copy = $("#dotCopy");
+  var copy = $("#kordCopy");
   if (copy) copy.addEventListener("click", function () {
-    toast("DOT links are not connected in this preview.");
+    if (!navigator.clipboard) { toast("Copy is not available in this browser."); return; }
+    navigator.clipboard.writeText(location.href).then(function () {
+      toast("Preview link copied. The live KORD opens a real profile.");
+    }, function () {
+      toast("Copy is not available in this browser.");
+    });
   });
 
   /* ---------------- release form ---------------- */
@@ -1527,7 +1932,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
       status.textContent = "Fill in the artist, the track, an email and a date. Nothing is sent either way.";
       return;
     }
-    status.textContent = "Ready for " + artist + " and " + track + " on " + date + ". This preview has no server, so nothing was sent. On the live site this opens the release desk with these details.";
+    status.textContent = "Ready for " + artist + " and " + track + " on " + date + ". This preview has no server, so nothing was sent. On the live site this opens the Release desk with these details.";
   });
 
   /* ---------------- sheets ---------------- */
@@ -1604,7 +2009,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
   ["#tipBtn", "#signIn"].forEach(function (sel) {
     var btn = $(sel);
     if (btn) btn.addEventListener("click", function () {
-      toast(sel === "#tipBtn" ? "Tips are not connected in this preview." : "Sign in is not connected in this preview.");
+      toast(sel === "#tipBtn" ? "Tips are not connected in this preview." : "Log in is not connected in this preview.");
     });
   });
 
@@ -1615,6 +2020,422 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     document.documentElement.setAttribute("data-motion", on ? "auto" : "reduce");
     motion.textContent = on ? "Reduce motion" : "Use motion";
   });
-})();</script>
+  /* Press 26. The live site's vinyl behaviours, wired to the player's functions. */
+
+var store = {
+  get: function (key, fallback) {
+    try {
+      var raw = localStorage.getItem("auxkord." + key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  },
+  set: function (key, value) {
+    try { localStorage.setItem("auxkord." + key, JSON.stringify(value)); } catch (e) {}
+  }
+};
+
+TRACKS[1].lyrics = {
+  note: "Sample lyrics written for this preview, not the recorded words.",
+  lines: ["MAD 4, and the room goes wide", "One more lap before the light", "I keep the frequency beside me", "Oregon rain on the ride"]
+};
+TRACKS[2].lyrics = {
+  note: "Sample lyrics written for this preview, not the recorded words.",
+  lines: ["Doing me, doing me, doing me", "Same town, new frequency", "Turn the platter, let it run", "Side A fading into sun"]
+};
+
+state.rpm = 33.333;
+state.pitch = 0;
+state.volume = 0.4;
+state.muted = false;
+
+var liked = {};
+store.get("likes", [1, 2]).forEach(function (id) { liked[id] = true; });
+var followed = {};
+store.get("follows", []).forEach(function (name) { followed[name] = true; });
+var recent = store.get("recent", []);
+var collected = {};
+store.get("collected", [1, 2]).forEach(function (id) { collected[id] = true; });
+var np = $("#npSheet");
+
+function rpmLabel() { return state.rpm > 40 ? "45 RPM" : "33⅓ RPM"; }
+function spinSeconds() { return (60 / state.rpm) / (1 + state.pitch / 100); }
+
+function saveLikes() {
+  var ids = Object.keys(liked).filter(function (key) { return liked[key]; }).map(Number);
+  store.set("likes", ids);
+}
+function saveFollows() {
+  store.set("follows", Object.keys(followed).filter(function (key) { return followed[key]; }));
+}
+
+function renderLikes() {
+  $$(".row-like").forEach(function (btn) {
+    var row = btn.closest("[data-track]");
+    if (!row) return;
+    var id = Number(row.getAttribute("data-track"));
+    var on = !!liked[id];
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", (on ? "Remove " : "Save ") + (row.getAttribute("data-title") || "track") + (on ? " from saved" : ""));
+  });
+  var savedRows = $("#savedRows");
+  if (savedRows) {
+    var shown = 0;
+    $$(".row", savedRows).forEach(function (row) {
+      var on = !!liked[Number(row.getAttribute("data-track"))];
+      row.hidden = !on;
+      if (on) shown++;
+    });
+    var empty = $("#savedEmpty");
+    if (empty) empty.hidden = shown > 0;
+    var count = $("#savedCount");
+    if (count) count.textContent = String(shown);
+  }
+}
+
+function renderFollows() {
+  $$("[data-follow]").forEach(function (btn) {
+    var name = btn.getAttribute("data-follow");
+    var on = !!followed[name];
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "Following" : "Follow";
+  });
+}
+
+function renderRecent() {
+  var list = $("#recentList");
+  if (!list) return;
+  if (!recent.length) {
+    list.innerHTML = '<li class="small">Nothing played in this browser yet.</li>';
+    return;
+  }
+  list.innerHTML = recent.map(function (id) {
+    var t = TRACKS[id];
+    if (!t) return "";
+    return '<li><button type="button" data-play="' + id + '"><span><b>' + t.title + '</b><span>' + t.artist + '</span></span><span class="n">' + t.code + "</span></button></li>";
+  }).join("");
+}
+
+function renderQueue() {
+  var list = $("#npQueue");
+  if (!list) return;
+  list.innerHTML = [1, 2].map(function (id) {
+    var t = TRACKS[id];
+    var now = id === state.id;
+    return '<li><button type="button" data-play="' + id + '"' + (now ? ' class="now"' : "") + '><span class="n">' + (now && state.playing ? "On" : "0" + id) + '</span><span><b>' + t.title + "</b><span>" + t.artist + '</span></span><span class="n">' + clock(t.duration) + "</span></button></li>";
+  }).join("");
+}
+
+function syncPress() {
+  var track = TRACKS[state.id];
+  var spin = spinSeconds().toFixed(2) + "s";
+  document.documentElement.style.setProperty("--spin", spin);
+
+  var npTitle = $("#npTitle");
+  if (npTitle) npTitle.textContent = track.title;
+  var npArtist = $("#npArtist");
+  if (npArtist) npArtist.textContent = track.artist + ", " + track.code + ". Demo audio.";
+  var npLabel = $("#npLabelTitle");
+  if (npLabel) npLabel.textContent = track.title;
+  var npSpeed = $("#npLabelSpeed");
+  if (npSpeed) npSpeed.textContent = "Side A, " + rpmLabel();
+  var npLike = $("#npLike");
+  if (npLike) {
+    npLike.setAttribute("aria-pressed", liked[state.id] ? "true" : "false");
+    npLike.textContent = liked[state.id] ? "Saved" : "Save";
+  }
+  var lyrics = $("#npLyrics");
+  if (lyrics) lyrics.innerHTML = track.lyrics.lines.map(function (line) { return "<p>" + line + "</p>"; }).join("");
+  var lyricNote = $("#npLyricNote");
+  if (lyricNote) lyricNote.textContent = track.lyrics.note;
+
+  var rpm = $("#boothRpm");
+  if (rpm) rpm.textContent = rpmLabel();
+
+  var vol = $("#pbVol");
+  if (vol) {
+    if (document.activeElement !== vol) vol.value = String(state.volume);
+    vol.setAttribute("aria-valuetext", state.muted ? "Muted" : Math.round(state.volume * 100) + "%");
+  }
+  var mute = $("#pbMute");
+  if (mute) {
+    mute.setAttribute("aria-pressed", state.muted ? "true" : "false");
+    mute.setAttribute("aria-label", state.muted ? "Unmute" : "Mute");
+  }
+
+  renderLikes();
+  renderFollows();
+  renderRecent();
+  renderQueue();
+  renderCollect();
+  renderPressings();
+}
+
+var paintBase = paint;
+paint = function () {
+  paintBase();
+  syncPress();
+};
+
+var playBase = play;
+play = function (id) {
+  playBase(id);
+  if (!state.playing) return;
+  recent = [state.id].concat(recent.filter(function (x) { return x !== state.id; })).slice(0, 6);
+  store.set("recent", recent);
+  renderRecent();
+};
+
+/* now playing sheet */
+function openNp() {
+  if (!np) return;
+  syncPress();
+  if (np.showModal) np.showModal();
+  else np.setAttribute("open", "");
+}
+var pbDeck = $("#pbDeck");
+if (pbDeck) pbDeck.addEventListener("click", openNp);
+
+var npLike = $("#npLike");
+if (npLike) npLike.addEventListener("click", function () {
+  var id = state.id;
+  liked[id] = !liked[id];
+  saveLikes();
+  syncPress();
+  toast(liked[id] ? TRACKS[id].title + " saved in this browser." : TRACKS[id].title + " removed from saved.");
+});
+
+var shareBtn = $("#npShare");
+if (shareBtn) shareBtn.addEventListener("click", function () {
+  var track = TRACKS[state.id];
+  var data = { title: track.title + " by " + track.artist, text: "AUX KORD preview", url: location.href };
+  if (navigator.share) {
+    navigator.share(data).catch(function () {});
+    return;
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(location.href).then(function () {
+      toast("Link copied.");
+    }, function () {
+      toast("Copy is not available in this browser.");
+    });
+    return;
+  }
+  toast("Sharing is not available in this browser.");
+});
+
+/* likes, everywhere */
+document.addEventListener("click", function (event) {
+  var like = event.target.closest(".row-like");
+  if (!like) return;
+  var row = like.closest("[data-track]");
+  if (!row) return;
+  var id = Number(row.getAttribute("data-track"));
+  liked[id] = like.getAttribute("aria-pressed") === "true";
+  saveLikes();
+  syncPress();
+});
+
+/* follows */
+$$("[data-follow]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var name = btn.getAttribute("data-follow");
+    followed[name] = !followed[name];
+    saveFollows();
+    syncPress();
+    toast(followed[name] ? "Following " + name + " in this browser." : "Unfollowed " + name + ".");
+  });
+});
+
+/* volume */
+function applyGain() {
+  if (!master) return;
+  master.gain.value = state.muted ? 0 : 0.5 * state.volume;
+}
+var vol = $("#pbVol");
+if (vol) vol.addEventListener("input", function () {
+  state.volume = Number(vol.value);
+  state.muted = false;
+  applyGain();
+  syncPress();
+});
+function toggleMute() {
+  state.muted = !state.muted;
+  applyGain();
+  syncPress();
+  toast(state.muted ? "Muted." : "Sound on.");
+}
+var muteBtn = $("#pbMute");
+if (muteBtn) muteBtn.addEventListener("click", toggleMute);
+
+/* deck speed and pitch */
+function setSpeed(rpm) {
+  state.rpm = rpm;
+  var a = $("#speed33"), b = $("#speed45");
+  if (a) a.setAttribute("aria-pressed", rpm < 40 ? "true" : "false");
+  if (b) b.setAttribute("aria-pressed", rpm > 40 ? "true" : "false");
+  syncPress();
+  toast("Deck set to " + rpmLabel() + ". The demo tempo follows.");
+}
+var s33 = $("#speed33"), s45 = $("#speed45");
+if (s33) s33.addEventListener("click", function () { setSpeed(33.333); });
+if (s45) s45.addEventListener("click", function () { setSpeed(45); });
+var pitch = $("#boothPitch");
+if (pitch) pitch.addEventListener("input", function () {
+  state.pitch = Number(pitch.value);
+  syncPress();
+});
+
+/* stop returns the deck to the start and lifts the arm */
+var stopBtn = $("#boothStop");
+if (stopBtn) stopBtn.addEventListener("click", function () {
+  pause();
+  state.elapsed = 0;
+  state.offset = 0;
+  var seek = $("#pbSeek");
+  if (seek) seek.value = "0";
+  var pos = $("#pbPos");
+  if (pos) pos.textContent = "0:00";
+  paint();
+  toast("Deck stopped. The arm is back.");
+});
+
+function seekBy(seconds) {
+  var el = $("#pbSeek");
+  if (!el) return;
+  var max = Number(el.max) || TRACKS[state.id].duration;
+  var value = Math.max(0, Math.min(max, Number(el.value) + seconds));
+  el.value = String(value);
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+document.addEventListener("keydown", function (event) {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  var target = event.target;
+  if (target && target.closest && target.closest("input,textarea,select,[contenteditable]")) return;
+  var inPlayer = target && target.closest && target.closest("#pbar, #npSheet");
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    if (!inPlayer) return;
+    event.preventDefault();
+    seekBy(event.key === "ArrowRight" ? 5 : -5);
+    return;
+  }
+  if (target && target.closest && target.closest("button,a")) return;
+  if (event.key === " " || event.code === "Space") {
+    event.preventDefault();
+    toggle();
+  } else if (event.key === "m" || event.key === "M") {
+    toggleMute();
+  } else if (event.key === "n" || event.key === "N") {
+    next();
+  } else if (event.key === "p" || event.key === "P") {
+    prev();
+  } else if (event.key === "/") {
+    event.preventDefault();
+    var searchInput = $("#appSearchInput");
+    if (searchInput) searchInput.focus();
+  }
+});
+
+syncPress();
+
+/* ---------------- digital vinyls ---------------- */
+function renderCollect() {
+  $$("[data-collect]").forEach(function (btn) {
+    var id = Number(btn.getAttribute("data-collect"));
+    var on = !!collected[id];
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "Collected" : "Collect";
+  });
+}
+
+function renderPressings() {
+  $$("[data-pressing]").forEach(function (card) {
+    var on = Number(card.getAttribute("data-pressing")) === state.id && state.playing;
+    card.classList.toggle("is-playing", on);
+  });
+}
+
+$$("[data-collect]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var id = Number(btn.getAttribute("data-collect"));
+    collected[id] = !collected[id];
+    store.set("collected", Object.keys(collected).filter(function (key) { return collected[key]; }).map(Number));
+    syncPress();
+    toast(collected[id] ? TRACKS[id].title + " collected in this browser." : TRACKS[id].title + " removed from your pressings.");
+  });
+});
+
+var pattern = store.get("pattern", "classic");
+function applyPattern(name, announce) {
+  pattern = name;
+  $$(".pressing-disc").forEach(function (disc) {
+    disc.classList.remove("p-classic", "p-splatter", "p-marble", "p-tide");
+    disc.classList.add("p-" + name);
+  });
+  $$("[data-pattern]").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.getAttribute("data-pattern") === name ? "true" : "false");
+  });
+  store.set("pattern", name);
+  if (announce) toast("Pressing pattern set to " + (PATTERN_NAMES[name] || name) + ".");
+}
+var PATTERN_NAMES = { classic: "Classic", splatter: "Splatter", marble: "Marble", tide: "Tide" };
+$$("[data-pattern]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    applyPattern(btn.getAttribute("data-pattern"), true);
+  });
+});
+applyPattern(pattern, false);
+
+/* ---------------- tides you make ---------------- */
+var tideList = $("#tideList");
+var tideCreate = $("#tideCreate");
+if (tideList && tideCreate) tideCreate.addEventListener("click", function () {
+  var input = $("#tideName");
+  var name = (input.value || "").trim();
+  if (!name) return;
+  var art = document.createElement("div");
+  art.className = "tide-art t3";
+  art.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < 12; i++) art.appendChild(document.createElement("i"));
+  var body = document.createElement("div");
+  body.className = "tide-body";
+  var title = document.createElement("b");
+  title.textContent = name;
+  var meta = document.createElement("span");
+  meta.className = "small";
+  meta.textContent = "Your Tide, 1 track";
+  var copy = document.createElement("p");
+  copy.className = "small";
+  copy.textContent = "Created in this browser for this preview.";
+  var foot = document.createElement("div");
+  foot.className = "tide-foot";
+  var play = document.createElement("button");
+  play.className = "btn btn--sm";
+  play.type = "button";
+  play.setAttribute("data-play", "1");
+  play.textContent = "Play";
+  var tag = document.createElement("span");
+  tag.className = "small";
+  tag.textContent = "This browser";
+  foot.appendChild(play);
+  foot.appendChild(tag);
+  body.appendChild(title);
+  body.appendChild(meta);
+  body.appendChild(copy);
+  body.appendChild(foot);
+  var card = document.createElement("article");
+  card.className = "tide";
+  card.appendChild(art);
+  card.appendChild(body);
+  tideList.appendChild(card);
+  var note = $("#tideNote");
+  if (note) note.textContent = name + " added below. It stays in this browser for this preview.";
+  input.value = "";
+});
+
+syncPress();
+
+})();
+</script>
 </body>
 </html>
