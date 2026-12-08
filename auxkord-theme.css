@@ -875,3 +875,57 @@ html.p26 #player.player .vp-deck img,
 html.p26 #player.player .vp-deck canvas {
   border-radius: 11px;
 }
+
+/* ------------------------------------------------------- player hierarchy */
+html.p26 #player.player {
+  position: fixed;
+}
+
+html.p26 #player.player::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d8f23a 22%, #d8f23a 78%, transparent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+html.p26 #player.player .pl-play {
+  background: #d8f23a;
+  color: #111310;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 20px -10px rgba(216, 242, 58, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+html.p26 #player.player .pl-play:hover {
+  background: #e8ff70;
+  transform: translateY(-1px);
+}
+
+html.p26 #player.player .pl-play svg {
+  fill: currentColor;
+}
+
+html.p26 #player.player .pl-ctl .iconbtn:hover,
+html.p26 #player.player .pl-right .iconbtn:hover {
+  color: #d8f23a;
+  background: rgba(216, 242, 58, 0.08);
+}
+
+html.p26 #player.player .pl-now .t a {
+  color: #f7f3e8;
+}
+
+html.p26 #player.player .pl-now .a,
+html.p26 #player.player .pl-now .a a {
+  color: #a8b8af;
+}
+
+html.p26 #player.player .pl-now .t a:hover,
+html.p26 #player.player .pl-now .a a:hover {
+  color: #d8f23a;
+}
