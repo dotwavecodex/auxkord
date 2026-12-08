@@ -1,8 +1,8 @@
 # AUX KORD — theme layer install runbook
 
 **Artifact:** `auxkord-theme.css` (visual overrides only)
-**Status:** prepared, not deployed. Nothing in this runbook has been applied to production.
-**Scope:** one stylesheet link. No JavaScript, markup, API, PHP logic, logo or asset changes.
+**Status:** deployed and embedded in production on 8 December 2026. The live document contains the theme inline as `<style id="auxkord-theme">`; the external copy is kept at `/app/press26/auxkord-theme.css` for maintenance and rollback.
+**Scope:** one embedded style block (originally a stylesheet link). No JavaScript, markup, API, PHP logic, logo or asset changes.
 
 The theme is intentionally CSS-only. It does not touch the sidebar brand/logo, the player logic, the PHP API, checkout, uploads, auth or any data. Removing the link restores the previous look exactly.
 
@@ -10,7 +10,7 @@ The theme is intentionally CSS-only. It does not touch the sidebar brand/logo, t
 
 ## 1. Where the link goes
 
-The live document is `.tmp/live/index.html`. Its stylesheet stack currently ends with:
+The live document is `/var/www/html/app/index.html`. Its stylesheet stack ends with:
 
 ```html
 <link rel="stylesheet" href="/app/auxkord-hallmark.css?v=3">
@@ -18,11 +18,13 @@ The live document is `.tmp/live/index.html`. Its stylesheet stack currently ends
 </head>
 ```
 
-Add the theme **after the last existing stylesheet and before `</head>`**:
+The deployed version inlines the theme immediately after the last existing stylesheet and before `</head>`:
 
 ```html
 <link rel="stylesheet" href="/app/p26-hover-fix.css?v=12">
-<link rel="stylesheet" href="/app/press26/auxkord-theme.css?v=1">
+<style id="auxkord-theme">
+/* contents of auxkord-theme.css */
+</style>
 </head>
 ```
 
@@ -158,4 +160,4 @@ No database, API, PHP, uploads or user data are involved. Keep `auxkord-theme.cs
 - **No integrity attribute:** same-origin CSS does not need SRI; adding one would break every version bump.
 - **No JS/PHP behavior:** the theme cannot fix or change player, API, checkout or auth behavior. Those remain exactly as they are today.
 
-**Not done:** no upload, no HTML edit, no cache purge, no production change. The theme has been prepared for review only.
+**Deployed:** CSS uploaded, HTML backed up, theme embedded, ownership set to `www-data:www-data`, permissions `0644`, and the live page checked at desktop and phone widths. The external CSS and inline block must be updated together on every deploy.

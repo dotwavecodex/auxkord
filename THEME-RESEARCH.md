@@ -120,3 +120,20 @@ The theme also avoids external fonts, images, scripts or network requests. It is
 7. Tokens for palette and radius; no logo, layout or behavior changes.
 
 **Deployment:** see `LIVE-THEME-INSTALL.md`. The production change is one `<link>` after the last existing stylesheet, plus a cache-busting query string. Rollback is removing that line.
+---
+
+## 8. December 2026 live-player pass
+
+The production player was treated as a **record deck dock**, not as a Spotify-style bottom bar. That decision follows the product evidence without sanding off AUX KORD's identity:
+
+- Music apps depend on **persistent playback and predictable transport**; the live player already keeps play, previous, next, seek, volume, queue and now-playing in one fixed surface. The theme does not move or hide them.
+- Spotify's own now-playing guidance and 2025 queue updates show that the **now-playing view is a creator context**, not only a control strip. The theme keeps the artist/title links, likes and queue entry visible and raises their contrast.
+- The 2025 music-app heuristic evaluation calls for **visible common functions and feedback**. Every player control keeps its existing label and hit area; the theme adds a visible focus ring and a now-playing dot rather than adding another control.
+- The record jacket and vinyl are the product's distinctive object. Shrinking the player into a generic pill would remove the thing that makes AUX KORD recognisable, so the theme preserves the jacket-deck geometry and only adds depth, a tactile hover lift, truncation for long metadata and a lime volume accent.
+- `prefers-reduced-motion` still removes nonessential motion; the hover lift is not required to understand or operate the deck.
+
+Sources:
+- https://www.webplayer.byspotify.com/
+- https://support.spotify.com/us/article/now-playing/
+- https://newsroom.spotify.com/2025-05-07/experience-a-new-dimension-of-music-discovery-with-more-controls-and-enhanced-tools/
+- https://www.nature.com/articles/s41599-025-05424-4
