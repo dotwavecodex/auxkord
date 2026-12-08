@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AUX KORD — HTML mockup v2</title>
+<meta name="description" content="A self-contained HTML mockup of the AUX KORD redesign: branding, home, discover, release, live, creators and brand system in one file.">
+<meta name="theme-color" content="#F5F2E9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1A16'/%3E%3Crect x='7' y='12.5' width='3' height='7' rx='1.5' fill='%23D8F23A'/%3E%3Crect x='12' y='8.5' width='3' height='15' rx='1.5' fill='%23D8F23A'/%3E%3Crect x='17' y='10.5' width='3' height='11' rx='1.5' fill='%23D8F23A'/%3E%3Ccircle cx='24.5' cy='16' r='2.1' fill='%23F5F2E9'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('ak-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<style>/*__INLINE_CSS__*/
+
+/* mockup-only chrome */
+.mock-bar{background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;padding:.55rem 0}
+.mock-bar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;justify-content:space-between}
+.mock-bar b{font-weight:600}
+.mock-bar span{opacity:.72}
+.mock-note{border:1px dashed var(--line-strong);border-radius:var(--radius);padding:1rem 1.15rem;font-size:.86rem;color:var(--ink-soft);max-width:none}
+.mock-note b{color:var(--ink)}
+@media print{
+  .site-head,.mock-bar,.pbar,#a11yDialog{display:none!important}
+  .band{background:#fff!important;color:#000!important}
+  section{padding-block:1.5rem!important;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="mock-bar">
+  <div class="wrap">
+    <b>AUX KORD — HTML mockup · v2</b>
+    <span>Real catalogue · demo audio · not deployed</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#home" aria-label="AUX KORD — top of mockup">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="9" fill="currentColor"/>
+        <rect class="bars" x="7" y="12.5" width="3" height="7" rx="1.5"/>
+        <rect class="bars" x="12" y="8.5" width="3" height="15" rx="1.5"/>
+        <rect class="bars" x="17" y="10.5" width="3" height="11" rx="1.5"/>
+        <circle class="hole" cx="24.5" cy="16" r="2.1"/>
+      </svg>
+      <span class="brand-t">AUX KORD</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#discover">Discover</a>
+      <a href="#release">Release</a>
+      <a href="#live">Live</a>
+      <a href="#creators">Creators</a>
+      <a href="#brand">Brand</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" id="a11yBtn" type="button" aria-label="Reading and display settings" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4 8.4c2.7.8 5.3 1.2 8 1.2s5.3-.4 8-1.2M12 9.6v4.2M12 13.8l-2.6 6M12 13.8l2.6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn btn--sm" href="#release">Release music</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="wrap">
+      <a href="#home">Home</a>
+      <a href="#discover">Discover</a>
+      <a href="#release">Release</a>
+      <a href="#live">Live</a>
+      <a href="#creators">Creators</a>
+      <a href="#brand">Brand</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ HOME ============================ -->
+  <section class="hero" id="home">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Independent music · Oregon</p>
+        <h1>Find your <em>frequency</em>.</h1>
+        <p class="lede">Stream independent music, get paid for every play, and send your releases to every platform — with your rights left exactly where they belong: yours.</p>
+        <div class="btn-row">
+          <a class="btn btn--lg" href="#discover">Start listening</a>
+          <a class="btn btn--lg btn--ghost" href="#release">Release a track · from $12</a>
+        </div>
+        <div class="hero-meta">
+          <span>Free to listen</span>
+          <span>No ads in the player</span>
+          <span>100% of your rights</span>
+          <span>Made in Oregon</span>
+        </div>
+      </div>
+
+      <div class="disc-card" data-track="1" data-title="MAD 4" data-artist="Bla$toff">
+        <div class="disc-stage">
+          <div class="disc" aria-hidden="true"></div>
+          <div class="disc-label" aria-hidden="true"><b>AUX KORD</b><small>WAV-0001<br>33⅓ RPM</small></div>
+        </div>
+        <div class="np">
+          <div class="np-top">
+            <div>
+              <div class="np-title">MAD 4</div>
+              <div class="np-artist">Bla$toff</div>
+            </div>
+            <span class="np-tag">Now spinning</span>
+          </div>
+          <div class="wave" aria-hidden="true"></div>
+          <div class="np-actions">
+            <button class="play-btn" type="button" aria-pressed="false" aria-label="Play MAD 4 by Bla$toff">
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg>
+            </button>
+            <p class="small muted" style="max-width:28ch">Demo audio, synthesised in the browser. No stream, no data, no rights issue.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ DISCOVER ============================ -->
+  <section class="section section--tight" id="discover">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">01 — Discover</p>
+          <h2>Two tracks.<br>One wave.</h2>
+          <p class="lede">The real catalogue as it stands today: two releases, nine creators, twenty-three plays. Small on purpose — every drop starts a wave.</p>
+        </div>
+        <p class="mono">Figures from auxkord.com</p>
+      </div>
+
+      <div class="grid g-2">
+        <article class="track" data-track="1" data-title="MAD 4" data-artist="Bla$toff">
+          <button class="track-play" type="button" aria-label="Play MAD 4 by Bla$toff">
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg>
+          </button>
+          <div class="track-meta">
+            <div class="track-title">MAD 4</div>
+            <div class="track-artist">Bla$toff · Alternative Punk Rock · 13 plays</div>
+          </div>
+          <span class="track-dur">2:33</span>
+        </article>
+        <article class="track" data-track="2" data-title="DOING ME" data-artist="Bla$toff">
+          <button class="track-play" type="button" aria-label="Play DOING ME by Bla$toff">
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg>
+          </button>
+          <div class="track-meta">
+            <div class="track-title">DOING ME</div>
+            <div class="track-artist">Bla$toff · Alternative Punk Rock · 10 plays</div>
+          </div>
+          <span class="track-dur">2:35</span>
+        </article>
+      </div>
+
+      <div class="table-scroll mt-4">
+        <table class="cmp">
+          <caption class="visually-hidden">Top tracks on AUX KORD</caption>
+          <thead><tr><th scope="col">#</th><th scope="col">Track</th><th scope="col">Creator</th><th scope="col">Genre</th><th scope="col">Plays</th><th scope="col">Length</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">01</th><td><strong>MAD 4</strong></td><td>Bla$toff</td><td>Alternative Punk Rock</td><td>13</td><td>2:33</td></tr>
+            <tr><th scope="row">02</th><td><strong>DOING ME</strong></td><td>Bla$toff</td><td>Alternative Punk Rock</td><td>10</td><td>2:35</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split mt-4" style="align-items:start">
+        <div>
+          <p class="eyebrow">Currents</p>
+          <div class="card">
+            <span class="num">Current 01</span>
+            <h3>Alternative Punk Rock</h3>
+            <p>1 track · 2 creators leaning in</p>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Creators</p>
+          <ul style="list-style:none;padding:0;margin:0">
+            <li class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.65rem 0"><span class="strong">BLA$TOFF</span><span class="mono">Artist · 2 followers</span></li>
+            <li class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.65rem 0"><span class="strong">SOLOTUXHUHI</span><span class="mono">Artist · 2 followers</span></li>
+            <li class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.65rem 0"><span class="strong">1uzfeli</span><span class="mono">Promoter · 1 follower</span></li>
+            <li class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.65rem 0"><span class="strong">Bla$toff</span><span class="mono">Artist</span></li>
+            <li class="row" style="justify-content:space-between;padding:.65rem 0"><span class="strong">Cmoore116</span><span class="mono">Fan</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PLATFORM ============================ -->
+  <section class="section band" id="platform">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">02 — The platform</p>
+          <h2>The whole business of being<br>an artist, in one place.</h2>
+        </div>
+        <p class="lede" style="max-width:36ch">Distribution, streaming, tickets, tips and a home for your catalogue. One account, one fee, no subscription.</p>
+      </div>
+
+      <div class="grid g-3">
+        <div class="card" data-reveal style="background:transparent">
+          <span class="num">Rights</span>
+          <h3>You keep 100%</h3>
+          <p>No licensing, no catalogue acquisition, no fine print that moves your masters. Decade-long rights grabs are not a business model we use.</p>
+        </div>
+        <div class="card" data-reveal style="background:transparent">
+          <span class="num">WAVE-DIST</span>
+          <h3>38 stores, one fee</h3>
+          <p>Spotify, Apple Music, TikTok, YouTube Music, Amazon, Tidal and Beatport. Pay once per release — never a yearly subscription.</p>
+        </div>
+        <div class="card" data-reveal style="background:transparent">
+          <span class="num">Tips</span>
+          <h3>Tips go to artists</h3>
+          <p>Tip any creator from your wallet while you listen or watch live. Card payments run through Stripe-hosted checkout, and we take nothing.</p>
+        </div>
+        <div class="card" data-reveal style="background:transparent">
+          <span class="num">Live</span>
+          <h3>Tickets without the tax</h3>
+          <p>Sell presales, scan at the door from any phone, and see who actually showed up. Flat 3% plus processing — not 15%.</p>
+        </div>
+        <div class="card" data-reveal style="background:transparent">
+          <span class="num">Identity</span>
+          <h3>Your DOT is your door</h3>
+          <p>Every account gets a scannable code. Print it on a flyer, a shirt, a stage screen — one scan opens your page and starts the record.</p>
+        </div>
+        <div class="card" data-reveal style="background:transparent">
+          <span class="num">Booth</span>
+          <h3>A deck, not a widget</h3>
+          <p>Pitch, crossfade, history, lyrics and full screen. Booth is the DJ surface the live site already ships — here it gets a front door.</p>
+        </div>
+      </div>
+
+      <div class="row mt-4" style="gap:.6rem">
+        <span class="chip">Spatial audio masters</span>
+        <span class="chip">Encrypted direct messages</span>
+        <span class="chip">1,000+ vinyl colours</span>
+        <span class="chip">WAVE Radio &amp; the Undertow</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ RELEASE ============================ -->
+  <section class="section" id="release">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">03 — WAVE-DIST release desk</p>
+          <h2>Press it once.<br>Play it everywhere.</h2>
+          <p class="lede">Send one master to every major platform. A person checks the audio, artwork and metadata before it ships, and tells you exactly what needs fixing.</p>
+        </div>
+        <p class="mono">Mockup pricing</p>
+      </div>
+
+      <div class="grid g-3">
+        <div class="plan" data-reveal>
+          <h3>Single</h3>
+          <p class="price">$12<small>One track · one-time fee</small></p>
+          <ul>
+            <li>Every store, every territory</li>
+            <li>ISRC &amp; UPC included</li>
+            <li>Human review before delivery</li>
+            <li>Spotify &amp; Apple editorial pitch</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm mt-2" href="#releaseForm">Start a single</a>
+        </div>
+        <div class="plan plan--feat" data-reveal>
+          <span class="plan-tag">Most releases</span>
+          <h3>EP</h3>
+          <p class="price">$29<small>Up to 6 tracks · one-time fee</small></p>
+          <ul>
+            <li>Everything in Single</li>
+            <li>Pre-save page &amp; smart link</li>
+            <li>Per-track collaborator splits</li>
+            <li>Lyrics delivery to Spotify</li>
+          </ul>
+          <a class="btn btn--sm mt-2" href="#releaseForm">Start an EP</a>
+        </div>
+        <div class="plan" data-reveal>
+          <h3>Album</h3>
+          <p class="price">$49<small>Up to 20 tracks · one-time fee</small></p>
+          <ul>
+            <li>Everything in EP</li>
+            <li>Vinyl &amp; cassette pressing partners</li>
+            <li>Release-day playlist pitch</li>
+            <li>Store links collected in one place</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm mt-2" href="#releaseForm">Start an album</a>
+        </div>
+      </div>
+
+      <div class="table-scroll mt-4">
+        <table class="cmp">
+          <caption class="visually-hidden">Comparison between AUX KORD and a typical subscription distributor</caption>
+          <colgroup><col><col class="hl"><col></colgroup>
+          <thead><tr><th scope="col">What matters</th><th scope="col">AUX KORD</th><th scope="col">Typical distributor</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cost</th><td class="yes">One fee per release, from $12</td><td class="no">$20–$60 every year, per artist</td></tr>
+            <tr><th scope="row">Royalties paid to you</th><td class="yes">100%</td><td class="no">85–100%, after deductions</td></tr>
+            <tr><th scope="row">Who owns the masters</th><td class="yes">Always you</td><td class="no">You, usually — read the licence</td></tr>
+            <tr><th scope="row">Human review</th><td class="yes">Every release</td><td class="no">Automated, often</td></tr>
+            <tr><th scope="row">Your own artist page</th><td class="yes">Included, with a DOT</td><td class="no">Separate product</td></tr>
+            <tr><th scope="row">Shows &amp; tickets</th><td class="yes">3% + processing</td><td class="no">Not offered</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split mt-4" style="align-items:start">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <div class="faq">
+            <details>
+              <summary>Do I keep my rights?</summary>
+              <p>Yes. You grant AUX KORD a non-exclusive licence to deliver your release to the stores you selected, for as long as it is live. You can take it down at any time and keep your masters, publishing and name.</p>
+            </details>
+            <details>
+              <summary>What happens after the first year?</summary>
+              <p>Nothing. No renewal, no storage fee, no per-artist subscription. If the platform ever closes, you get at least 90 days' notice and your metadata file.</p>
+            </details>
+            <details>
+              <summary>How fast will it be live?</summary>
+              <p>Most releases deliver in one to seven days after approval. Some stores take up to three weeks. Schedule four weeks ahead if you are pitching playlists.</p>
+            </details>
+            <details>
+              <summary>Do you take a cut of streaming royalties?</summary>
+              <p>No. Payouts pass through at 100%. AUX KORD earns from release fees, ticket fees and nothing from tips.</p>
+            </details>
+          </div>
+        </div>
+
+        <form class="calc" id="releaseForm">
+          <p class="eyebrow" style="margin-bottom:.9rem">Start a release</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="relArtist">Artist name</label>
+              <input id="relArtist" name="artist" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="relEmail">Email</label>
+              <input id="relEmail" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field full">
+              <label for="relTitle">Release title</label>
+              <input id="relTitle" name="title" required>
+            </div>
+            <div class="field">
+              <label for="relType">Format</label>
+              <select id="relType" name="type">
+                <option>Single — $12</option>
+                <option>EP — $29</option>
+                <option>Album — $49</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="relDate">Release date</label>
+              <input id="relDate" name="date" type="date">
+            </div>
+            <div class="field full">
+              <button class="btn btn--signal" type="submit">Open the release desk</button>
+            </div>
+          </div>
+          <p class="sheet-note" id="releaseStatus" role="status" hidden></p>
+        </form>
+      </div>
+      <p class="small muted mt-3">Mockup pricing — the live release desk is the source of truth. Mechanical licences for covers are quoted separately.</p>
+    </div>
+  </section>
+
+  <!-- ============================ LIVE ============================ -->
+  <section class="section band" id="live">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">04 — Live · West Coast Preview</p>
+          <h2>The room still matters.</h2>
+          <p class="lede">Oregon shows on sale now, with a Washington and California interest list behind them.</p>
+        </div>
+        <p class="mono">Sample listings</p>
+      </div>
+
+      <div>
+        <div class="show">
+          <div class="show-date"><b>12</b>Dec · Sat</div>
+          <div class="show-main"><b>Bla$toff — MAD 4 / DOING ME</b><span>Mississippi Studios · Portland, OR · All ages</span></div>
+          <div class="show-act"><span class="show-price">$18</span>
+            <button class="btn btn--sm" type="button" data-show="Bla$toff — MAD 4 / DOING ME" data-date="Fri 12 Dec, 8:00pm" data-venue="Mississippi Studios · Portland, OR" data-price="18">Tickets</button>
+          </div>
+        </div>
+        <div class="show">
+          <div class="show-date"><b>19</b>Dec · Sat</div>
+          <div class="show-main"><b>SOLOTUXHUHI + guests</b><span>Wildcraft Cider Works · Eugene, OR · 21+</span></div>
+          <div class="show-act"><span class="show-price">$14</span>
+            <button class="btn btn--sm" type="button" data-show="SOLOTUXHUHI + guests" data-date="Fri 19 Dec, 7:30pm" data-venue="Wildcraft Cider Works · Eugene, OR" data-price="14">Tickets</button>
+          </div>
+        </div>
+        <div class="show">
+          <div class="show-date"><b>08</b>Jan · Fri</div>
+          <div class="show-main"><b>1uzfeli presents: Currents Night</b><span>Volcanic Theatre Pub · Bend, OR · All ages</span></div>
+          <div class="show-act"><span class="show-price">$22</span>
+            <button class="btn btn--sm" type="button" data-show="1uzfeli presents: Currents Night" data-date="Thu 8 Jan, 8:00pm" data-venue="Volcanic Theatre Pub · Bend, OR" data-price="22">Tickets</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g-3 mt-4">
+        <div class="card" style="background:transparent">
+          <span class="num">01 — Sell</span>
+          <h3>Presales that finish</h3>
+          <p>Two taps, Apple Pay or card, and the ticket lands in their inbox with a code that works offline.</p>
+        </div>
+        <div class="card" style="background:transparent">
+          <span class="num">02 — Scan</span>
+          <h3>Door mode</h3>
+          <p>Open the scanner in any browser, point the camera, get green or red. It keeps scanning without a signal.</p>
+        </div>
+        <div class="card" style="background:transparent">
+          <span class="num">03 — Settle</span>
+          <h3>Paid the next morning</h3>
+          <p>Sales land in your account within one business day of the show, with a per-ticket breakdown.</p>
+        </div>
+      </div>
+      <p class="small muted mt-3" style="color:#93A29B">Sample listings in this mockup. No tickets are sold and no payment is taken.</p>
+    </div>
+  </section>
+
+  <!-- ============================ CREATORS ============================ -->
+  <section class="section" id="creators">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">05 — Creators</p>
+          <h2>Your page. Your people.<br>Your money.</h2>
+          <p class="lede">Everything a working artist needs between releases — and nothing that takes a percentage of your audience.</p>
+        </div>
+        <p class="mono">0% on tips</p>
+      </div>
+
+      <div class="split" style="align-items:start">
+        <div class="calc" id="calc">
+          <div class="field">
+            <label for="calcStreams">Monthly streams</label>
+            <input id="calcStreams" type="range" min="1000" max="1000000" step="1000" value="40000">
+            <p class="mono" style="display:flex;justify-content:space-between"><span>1,000</span><span id="calcStreamsOut">40,000</span><span>1,000,000</span></p>
+          </div>
+          <div class="mt-3">
+            <p class="mono" style="margin-bottom:.4rem">You keep, per month</p>
+            <p class="calc-out" id="calcMonth">$152</p>
+          </div>
+          <div class="mt-3">
+            <div class="calc-row"><span>Per year at AUX KORD</span><b id="calcYear">$1,824</b></div>
+            <div class="calc-row"><span>Per year at 70% with deductions</span><b id="calcOther">$1,277</b></div>
+            <div class="calc-row" style="border-bottom:0"><span>Difference</span><b>Yours</b></div>
+          </div>
+          <p class="small muted mt-2">Illustrative at $0.0038 per stream. Real payouts vary by store, country and plan.</p>
+        </div>
+
+        <div class="disc-card" style="max-width:420px">
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <svg viewBox="0 0 29 29" width="96" height="96" role="img" aria-label="Sample AUX KORD DOT code for Bla$toff" style="background:var(--paper-2);border-radius:10px;padding:6px">
+              <g fill="currentColor">
+                <rect x="0" y="0" width="7" height="7" rx="1.6"/><rect x="2" y="2" width="3" height="3" rx=".8" fill="var(--paper-2)"/>
+                <rect x="22" y="0" width="7" height="7" rx="1.6"/><rect x="24" y="2" width="3" height="3" rx=".8" fill="var(--paper-2)"/>
+                <rect x="0" y="22" width="7" height="7" rx="1.6"/><rect x="2" y="24" width="3" height="3" rx=".8" fill="var(--paper-2)"/>
+                <rect x="10" y="1" width="2.4" height="2.4" rx=".6"/><rect x="14" y="4" width="2.4" height="2.4" rx=".6"/>
+                <rect x="18" y="1" width="2.4" height="2.4" rx=".6"/><rect x="10" y="8" width="2.4" height="2.4" rx=".6"/>
+                <rect x="1" y="10" width="2.4" height="2.4" rx=".6"/><rect x="5" y="13" width="2.4" height="2.4" rx=".6"/>
+                <rect x="10" y="12" width="2.4" height="2.4" rx=".6"/><rect x="14" y="10" width="2.4" height="2.4" rx=".6"/>
+                <rect x="18" y="12" width="2.4" height="2.4" rx=".6"/><rect x="22" y="10" width="2.4" height="2.4" rx=".6"/>
+                <rect x="26" y="13" width="2.4" height="2.4" rx=".6"/><rect x="1" y="17" width="2.4" height="2.4" rx=".6"/>
+                <rect x="6" y="19" width="2.4" height="2.4" rx=".6"/><rect x="10" y="17" width="2.4" height="2.4" rx=".6"/>
+                <rect x="14" y="20" width="2.4" height="2.4" rx=".6"/><rect x="18" y="17" width="2.4" height="2.4" rx=".6"/>
+                <rect x="22" y="19" width="2.4" height="2.4" rx=".6"/><rect x="26" y="17" width="2.4" height="2.4" rx=".6"/>
+                <rect x="11" y="24" width="2.4" height="2.4" rx=".6"/><rect x="15" y="26" width="2.4" height="2.4" rx=".6"/>
+                <rect x="19" y="23" width="2.4" height="2.4" rx=".6"/><rect x="24" y="25" width="2.4" height="2.4" rx=".6"/>
+              </g>
+            </svg>
+            <div>
+              <p class="mono" style="color:var(--ink-faint)">Scan · DOT-4C21</p>
+              <p class="np-title" style="margin-top:.3rem">BLA$TOFF</p>
+              <p class="small muted">Alternative Punk Rock · Oregon<br>2 followers · 2 releases</p>
+            </div>
+          </div>
+          <div class="divider" style="margin:1rem 0"></div>
+          <article class="track" style="border:0;padding:0;background:transparent" data-track="1" data-title="MAD 4" data-artist="Bla$toff">
+            <button class="track-play" type="button" aria-label="Play MAD 4 by Bla$toff">
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg>
+            </button>
+            <div class="track-meta">
+              <div class="track-title">MAD 4</div>
+              <div class="track-artist">WAV-0001 · 2:33</div>
+            </div>
+            <span class="track-dur">13 plays</span>
+          </article>
+          <article class="track mt-2" style="border:0;padding:0;background:transparent" data-track="2" data-title="DOING ME" data-artist="Bla$toff">
+            <button class="track-play" type="button" aria-label="Play DOING ME by Bla$toff">
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg>
+            </button>
+            <div class="track-meta">
+              <div class="track-title">DOING ME</div>
+              <div class="track-artist">WAV-0004 · 2:35</div>
+            </div>
+            <span class="track-dur">10 plays</span>
+          </article>
+          <p class="small muted mt-2">Based on the live BLA$TOFF page. Your DOT is generated when you sign up.</p>
+        </div>
+      </div>
+
+      <div class="grid g-3 mt-4">
+        <div class="card">
+          <span class="num">Page</span>
+          <h3>A profile that loads fast</h3>
+          <p>Tracks, links, tour dates, lyrics and a mailing list signup. Under 60KB of page weight on a slow connection.</p>
+        </div>
+        <div class="card">
+          <span class="num">Splits</span>
+          <h3>Pay your collaborators</h3>
+          <p>Set percentages once per track. Every payout splits automatically, with a statement each person can read.</p>
+        </div>
+        <div class="card">
+          <span class="num">Audience</span>
+          <h3>Exports, not hostages</h3>
+          <p>Download your follower list with consent status and your DOT scan log as CSV. Take it anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BRAND ============================ -->
+  <section class="section band" id="brand">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">06 — Brand system</p>
+          <h2>Quiet paper.<br>Loud signal.</h2>
+          <p class="lede" style="color:#C6D3CD">An identity that reads like a small independent label: warm paper, editorial serif, and one electric green reserved for the thing you should press.</p>
+        </div>
+        <p class="mono" style="color:#93A29B">v2.0 · 2026</p>
+      </div>
+
+      <div class="grid g-2">
+        <div class="card" style="background:var(--surface)">
+          <span class="num">Wordmark &amp; mark</span>
+          <div style="display:flex;align-items:center;gap:.6rem;padding:1rem 0;color:var(--ink)">
+            <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="9" fill="currentColor"/>
+              <rect class="bars" x="7" y="12.5" width="3" height="7" rx="1.5"/>
+              <rect class="bars" x="12" y="8.5" width="3" height="15" rx="1.5"/>
+              <rect class="bars" x="17" y="10.5" width="3" height="11" rx="1.5"/>
+              <circle class="hole" cx="24.5" cy="16" r="2.1"/>
+            </svg>
+            <span style="font-weight:750;font-size:1.15rem;letter-spacing:.17em">AUX KORD</span>
+          </div>
+          <p>Three bars for a waveform, one hole for the jack. It holds at 16px in a browser tab and on a 20-metre stage screen.</p>
+        </div>
+
+        <div class="card" style="background:var(--surface)">
+          <span class="num">Palette</span>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:1rem 0 1.1rem">
+            <div style="aspect-ratio:1;border-radius:10px;background:#0B1A16" title="Ink #0B1A16"></div>
+            <div style="aspect-ratio:1;border-radius:10px;background:#F5F2E9;border:1px solid var(--line)" title="Paper #F5F2E9"></div>
+            <div style="aspect-ratio:1;border-radius:10px;background:#C9E62E" title="Signal #C9E62E"></div>
+            <div style="aspect-ratio:1;border-radius:10px;background:#17594C" title="Tide #17594C"></div>
+            <div style="aspect-ratio:1;border-radius:10px;background:#B83C1B" title="Coral #B83C1B"></div>
+          </div>
+          <p class="mono" style="line-height:1.9">Ink #0B1A16 · Paper #F5F2E9 · Signal #C9E62E · Tide #17594C · Coral #B83C1B</p>
+          <p class="mt-2">Signal is for one action per screen. Coral marks warnings only. Tide carries every link.</p>
+        </div>
+
+        <div class="card" style="background:var(--surface)">
+          <span class="num">Type</span>
+          <p style="font-family:var(--font-display);font-size:2rem;line-height:1.05;letter-spacing:-.03em;color:var(--ink)">Press it once.</p>
+          <p class="mt-1">System sans for interface and body — zero webfont bytes, so the page paints instantly.</p>
+          <p class="mono mt-2">WAV-0001 · 33⅓ RPM · ISRC</p>
+        </div>
+
+        <div class="card" style="background:var(--surface)">
+          <span class="num">Voice</span>
+          <h3>Plain, specific,<br>never hyped.</h3>
+          <p class="mt-1">Write like a label manager who respects your time. Name the fee. State the timeline.</p>
+          <div class="calc-row mt-2"><span>Do</span><b>"One fee. 100% of your rights."</b></div>
+          <div class="calc-row"><span>Don't</span><b>"Revolutionary music ecosystem."</b></div>
+        </div>
+      </div>
+
+      <div class="mock-note mt-3" style="background:transparent;color:#C6D3CD;border-color:rgba(243,240,230,.3)">
+        <b style="color:#F3F0E6">Built to include everyone:</b> WCAG 2.2 AA contrast, full keyboard operation, visible focus, 44px targets, reduced-motion, light/dark/system, a reading panel (text size, motion, contrast) and content that survives with JavaScript off.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA ============================ -->
+  <section class="section">
+    <div class="wrap center">
+      <p class="eyebrow" style="justify-content:center">Start here</p>
+      <h2 style="max-width:18ch;margin-inline:auto">Claim your DOT.</h2>
+      <p class="lede mt-2" style="text-align:center">Free account, free listening, and a page that is yours. Put your code on a flyer this weekend and see who shows up.</p>
+      <div class="btn-row mt-3" style="justify-content:center">
+        <a class="btn btn--lg btn--signal" href="#release">Release a track</a>
+        <a class="btn btn--lg btn--ghost" href="#discover">Listen first</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#home" aria-label="AUX KORD — top of mockup">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="currentColor"/>
+            <rect class="bars" x="7" y="12.5" width="3" height="7" rx="1.5"/>
+            <rect class="bars" x="12" y="8.5" width="3" height="15" rx="1.5"/>
+            <rect class="bars" x="17" y="10.5" width="3" height="11" rx="1.5"/>
+            <circle class="hole" cx="24.5" cy="16" r="2.1"/>
+          </svg>
+          <span class="brand-t">AUX KORD</span>
+        </a>
+        <p>Independent music, made on the Oregon coast and heard everywhere.</p>
+        <p class="mono">DOTWAVE LLC · Est. 2019</p>
+      </div>
+      <div class="foot-col">
+        <h3>Discover</h3>
+        <ul>
+          <li><a href="#discover">New drops</a></li>
+          <li><a href="#platform">The platform</a></li>
+          <li><a href="#creators">Creators</a></li>
+          <li><a href="#live">Shows</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Release</h3>
+        <ul>
+          <li><a href="#release">Pricing</a></li>
+          <li><a href="#release">How it works</a></li>
+          <li><a href="#release">FAQ</a></li>
+          <li><a href="#releaseForm">Start a release</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#brand">Brand</a></li>
+          <li><a href="#brand">Accessibility</a></li>
+          <li><a href="#platform">About</a></li>
+          <li><a href="#home">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <p>© <span data-year>2026</span> DOTWAVE LLC. HTML mockup of auxkord.com — nothing here is deployed. Demo audio is synthesised in the browser; catalogue figures come from the live site; pricing and dates marked as sample are illustrative. Built from the site's own CSS and JS with build-mockup.js.</p>
+      <p class="row" style="gap:1.2rem"><a href="#brand">Accessibility</a><a href="#home">Back to top</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>/*__INLINE_JS__*/</script>
+</body>
+</html>

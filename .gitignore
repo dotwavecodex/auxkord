@@ -1,0 +1,9 @@
+.tmp/
+.freebuff/
+.cloud-attachments/
+node_modules/
+.env
+.env.*
+!.env.example
+Thumbs.db
+desktop.ini
